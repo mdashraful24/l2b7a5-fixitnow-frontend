@@ -137,7 +137,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
             {!isCollapsed && (
                 <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{user.name || "User"}</p>
-                    <p className="truncate text-xs text-muted-foreground">{user.email || "No email"}</p>
+                    {/* <p className="truncate text-xs text-muted-foreground">{user.email || "No email"}</p> */}
                 </div>
             )}
             {!isCollapsed && (

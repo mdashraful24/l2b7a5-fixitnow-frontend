@@ -16,21 +16,19 @@ export default async function TechnicianContactsPage() {
 
     return (
         <div className="container mx-auto">
-            <div className="flex flex-row items-center md:items-start justify-between">
-                <div className="mb-5">
-                    <h1 className="text-3xl font-bold text-foreground">My Messages</h1>
-                    <p className="text-foreground/80 mt-1">
+            <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                    <h1 className="text-3xl font-bold tracking-tight text-foreground">My Messages</h1>
+                    <p className="mt-1 text-sm text-foreground/80 sm:text-base">
                         View all your contact messages and replies from our team
                     </p>
                 </div>
-                <div>
-                    <Button asChild className="gap-2">
-                        <Link href={"/contact"}>
-                            <MessageSquare className="h-4 w-4" />
-                            Contact
-                        </Link>
-                    </Button>
-                </div>
+                <Button asChild className="w-full gap-2 sm:w-auto">
+                    <Link href={"/contact"}>
+                        <MessageSquare className="h-4 w-4" />
+                        Contact
+                    </Link>
+                </Button>
             </div>
 
             <Suspense fallback={<ContactSkeleton />}>

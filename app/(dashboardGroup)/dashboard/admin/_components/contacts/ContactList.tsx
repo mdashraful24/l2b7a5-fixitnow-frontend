@@ -177,19 +177,19 @@ const ContactList = ({ initialContacts, initialMeta, searchTerm = "" }: ContactL
     };
 
     return (
-        <div className="space-y-8">
-            <div className="flex flex-col lg:flex-row lg:items-center md:justify-between gap-4">
-                <div>
+        <div className="space-y-6">
+            <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+                <div className="min-w-0">
                     <h1 className="text-2xl font-semibold tracking-tight text-foreground mb-1">
                         Contacts Management
                     </h1>
-                    <p className="text-foreground/80">
+                    <p className="text-sm text-foreground/80 sm:text-base">
                         Manage and reply to contact messages from your platform.
                     </p>
                 </div>
 
-                <div className="flex gap-2 w-full md:w-auto">
-                    <div className="relative flex-1 md:max-w-md">
+                <div className="flex w-full flex-col gap-2 sm:flex-row xl:w-auto">
+                    <div className="relative w-full xl:w-80">
                         <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
                             defaultValue={searchTerm || ""}
@@ -202,24 +202,17 @@ const ContactList = ({ initialContacts, initialMeta, searchTerm = "" }: ContactL
                         variant="outline"
                         size={"lg"}
                         onClick={toggleSortOrder}
-                        className="shrink-0 group relative cursor-pointer"
+                        className="shrink-0 gap-2 self-start sm:self-auto"
+                        title={sortOrder === "newest" ? "Sort by oldest unreplied messages first" : "Sort by newest unreplied messages first"}
                     >
                         <Calendar className="h-4 w-4" />
-                        <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                            {sortOrder === 'newest' ? 'Sort by oldest unreplied messages first' : 'Sort by newest unreplied messages first'}
-                        </span>
+                        <span className="sm:hidden">{sortOrder === "newest" ? "Newest" : "Oldest"}</span>
                     </Button>
-                    {/* <Button asChild size={"lg"} className="gap-2">
-                        <Link href={"/contact"}>
-                            <MessageSquare className="h-4 w-4" />
-                            Contact
-                        </Link>
-                    </Button> */}
                 </div>
             </div>
 
-            <div className="rounded-md border">
-                <Table>
+            <div className="overflow-x-auto rounded-md border">
+                <Table className="min-w-215">
                     <TableHeader>
                         <TableRow>
                             <TableHead className="pl-4">#</TableHead>
@@ -295,12 +288,10 @@ const ContactList = ({ initialContacts, initialMeta, searchTerm = "" }: ContactL
                                                 size="sm"
                                                 variant="default"
                                                 onClick={() => handleViewContact(contact)}
-                                                className="group relative"
+                                                title="View details"
                                             >
                                                 <Eye className="h-4 w-4" />
-                                                <span className="absolute right-10 top-1/2 -translate-y-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                                                    View Details
-                                                </span>
+                                                <span className="sr-only">View details</span>
                                             </Button>
                                             {/* {!contact.reply && (
                                                 <Button

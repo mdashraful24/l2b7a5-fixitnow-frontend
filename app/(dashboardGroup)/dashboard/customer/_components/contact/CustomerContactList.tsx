@@ -200,47 +200,41 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
 
     return (
         <div className="space-y-4">
-            {/* Search and Filter Bar */}
-            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-                <div className="flex flex-1 gap-2 w-full sm:w-auto">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
                     <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
                             placeholder="Search by subject or message..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            className="pl-9"
+                            className="pl-9 pr-10"
                             disabled={searchLoading}
                         />
                         {searchTerm && (
                             <button
+                                type="button"
                                 onClick={handleClearSearch}
-                                className="absolute right-3 top-1/2 transform -translate-y-1/2 pr-3 font-bold"
+                                aria-label="Clear search"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm px-1 text-muted-foreground hover:text-foreground"
                             >
                                 ✕
                             </button>
                         )}
                     </div>
                     <button
+                        type="button"
                         onClick={handleSearch}
                         disabled={!searchTerm.trim() || searchLoading}
-                        className={`px-4 py-2 rounded-lg text-white transition-colors min-w-20 ${!searchTerm.trim() || searchLoading
-                                ? "bg-gray-400 cursor-not-allowed"
-                                : "bg-blue-600 hover:bg-blue-700 cursor-pointer"
+                        className={`h-10 shrink-0 rounded-lg px-4 text-sm font-medium text-white transition-colors ${!searchTerm.trim() || searchLoading
+                            ? "cursor-not-allowed bg-muted-foreground/40"
+                            : "bg-primary hover:bg-primary/90"
                             }`}
                     >
                         {searchLoading ? "Searching..." : "Search"}
                     </button>
                 </div>
-                {/* <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={handleRefresh}
-                    disabled={refreshLoading}
-                >
-                    <RefreshCw className={`h-4 w-4 ${refreshLoading ? "animate-spin" : ""}`} />
-                </Button> */}
             </div>
 
             {/* Search Results Info */}
@@ -271,9 +265,8 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
                 </div>
             </div> */}
 
-            {/* Contact Table */}
-            <div className="border rounded-lg overflow-hidden">
-                <Table>
+            <div className="overflow-x-auto rounded-lg border">
+                <Table className="min-w-180">
                     <TableHeader>
                         <TableRow>
                             <TableHead className="pl-5">#</TableHead>
@@ -331,12 +324,10 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
                                             size="sm"
                                             variant="default"
                                             onClick={() => handleViewContact(contact)}
-                                            className="group relative"
+                                            title="View details"
                                         >
                                             <Eye className="h-4 w-4" />
-                                            <span className="absolute right-10 top-1/2 -translate-y-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                                                View Details
-                                            </span>
+                                            <span className="sr-only">View details</span>
                                         </Button>
                                     </TableCell>
                                 </TableRow>
