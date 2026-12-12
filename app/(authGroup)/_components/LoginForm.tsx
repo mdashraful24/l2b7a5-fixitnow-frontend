@@ -3,6 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
     useActionState,
@@ -43,6 +44,9 @@ const LoginForm = () => {
     const [isPending, startTransition] = useTransition();
     const [showPassword, setShowPassword] = useState(false);
     const [focusedField, setFocusedField] = useState<string | null>(null);
+    const [rememberEmail, setRememberEmail] = useState("");
+    const [rememberPassword, setRememberPassword] = useState("");
+    const [rememberMe, setRememberMe] = useState(false);
 
     // Google login role
     const [googleRole, setGoogleRole] =
@@ -79,6 +83,20 @@ const LoginForm = () => {
         setIsGoogleLogin(false);
         setShowPassword(false);
         setActiveQuickRole(null);
+
+        try {
+            const saved = localStorage.getItem("fixitnow_remembered_credentials");
+            if (!saved) return;
+
+            const parsed = JSON.parse(saved) as { email?: string; password?: string; rememberMe?: boolean };
+            if (parsed.rememberMe && typeof parsed.email === "string" && typeof parsed.password === "string") {
+                setRememberEmail(parsed.email);
+                setRememberPassword(parsed.password);
+                setRememberMe(true);
+            }
+        } catch {
+            localStorage.removeItem("fixitnow_remembered_credentials");
+        }
     }, []);
 
     // Handle normal login state
@@ -151,6 +169,21 @@ const LoginForm = () => {
     };
 
     // Quick Login
+    const persistRememberedCredentials = (email: string, password: string, shouldRemember: boolean) => {
+        try {
+            if (shouldRemember && email) {
+                localStorage.setItem(
+                    "fixitnow_remembered_credentials",
+                    JSON.stringify({ email, password, rememberMe: true })
+                );
+            } else {
+                localStorage.removeItem("fixitnow_remembered_credentials");
+            }
+        } catch {
+            localStorage.removeItem("fixitnow_remembered_credentials");
+        }
+    };
+
     const handleQuickLogin = async (
         role: keyof typeof demoCredentials
     ) => {
@@ -361,7 +394,16 @@ const LoginForm = () => {
                 </div>
 
                 {/* Email / Password Login */}
-                <form action={action} className="w-full min-w-0 space-y-4">
+                <form
+                    action={action}
+                    className="w-full min-w-0 space-y-4"
+                    onSubmit={(event) => {
+                        const formData = new FormData(event.currentTarget);
+                        const email = String(formData.get("email") || "");
+                        const password = String(formData.get("password") || "");
+                        persistRememberedCredentials(email, password, rememberMe);
+                    }}
+                >
                     <Card className="flex h-full w-full p-6 border-2 border-foreground/5 bg-linear-to-br from-background to-foreground/5">
                         <div className="flex w-full flex-col justify-center space-y-4">
                             <div className="text-center space-y-1">
@@ -386,10 +428,12 @@ const LoginForm = () => {
                                         placeholder="Enter your email"
                                         required
                                         disabled={isLoggingIn || isQuickLogin || isGoogleLogin}
+                                        value={rememberEmail}
+                                        onChange={(event) => setRememberEmail(event.target.value)}
                                         onFocus={() => setFocusedField("email")}
                                         onBlur={() => setFocusedField(null)}
                                         className="pl-10 transition-all duration-300 focus:shadow-md"
-                                        autoComplete='off'
+                                        autoComplete="email"
                                     />
                                 </div>
 
@@ -405,10 +449,12 @@ const LoginForm = () => {
                                         placeholder="Enter your password"
                                         required
                                         disabled={isLoggingIn || isQuickLogin || isGoogleLogin}
+                                        value={rememberPassword}
+                                        onChange={(event) => setRememberPassword(event.target.value)}
                                         onFocus={() => setFocusedField("password")}
                                         onBlur={() => setFocusedField(null)}
                                         className="pl-10 pr-10 transition-all duration-300 focus:shadow-md"
-                                        autoComplete='off'
+                                        autoComplete="current-password"
                                     />
                                     <button
                                         type="button"
@@ -419,6 +465,27 @@ const LoginForm = () => {
                                     >
                                         {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                                     </button>
+                                </div>
+
+                                <div className="flex items-center justify-between gap-3">
+                                    <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground/80 select-none">
+                                        <Checkbox
+                                            checked={rememberMe}
+                                            onCheckedChange={(checked) => {
+                                                const next = checked === true;
+                                                setRememberMe(next);
+                                                if (!next) {
+                                                    persistRememberedCredentials("", "", false);
+                                                }
+                                            }}
+                                            disabled={isLoggingIn || isQuickLogin || isGoogleLogin}
+                                            aria-label="Remember me"
+                                        />
+                                        <span>Remember me</span>
+                                    </label>
+                                    {rememberMe && (
+                                        <span className="text-xs text-muted-foreground">Saved on this device</span>
+                                    )}
                                 </div>
 
                                 {/* Login Button */}
