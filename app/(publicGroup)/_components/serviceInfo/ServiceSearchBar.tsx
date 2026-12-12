@@ -65,7 +65,7 @@ export function ServiceSearchBar({ initialValue = "" }: { initialValue?: string 
                 onChange={(event) => handleChange(event.target.value)}
                 placeholder="Search by service, category, or location..."
                 aria-label="Search services"
-                className="h-13 rounded-2xl border-border/60 bg-background/95 p-6 text-base shadow-lg shadow-black/5 backdrop-blur-sm focus-visible:border-primary/60 focus-visible:ring-primary/20 dark:bg-card/90"
+                className="h-10 rounded-2xl border-border bg-background/95 p-6 text-base shadow-lg shadow-black/10 backdrop-blur-sm focus-visible:border-primary focus-visible:ring-primary dark:bg-card/90"
             />
             {/* {value && (
                 <button

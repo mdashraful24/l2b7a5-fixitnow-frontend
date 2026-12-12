@@ -18,7 +18,7 @@ export default async function ServicesPage({
     const categories = categoriesResult?.success ? categoriesResult.data : [];
 
     return (
-        <div className="container mx-auto px-4 py-8 md:py-12">
+        <div className="container mx-auto px-4 pt-8 md:pt-12">
             <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card/60 p-6 shadow-sm md:p-10">
                 <div className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-primary/10 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-sky-400/10 blur-3xl" />
@@ -31,7 +31,7 @@ export default async function ServicesPage({
                     <h1 className="mt-5 text-3xl font-bold tracking-tight text-foreground md:text-5xl">
                         Find the right service, faster
                     </h1>
-                    <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
+                    <p className="mx-auto mt-3 max-w-3xl text-sm text-muted-foreground md:text-base">
                         Compare skilled technicians, check ratings and pricing, and book the service that fits your needs.
                     </p>
 

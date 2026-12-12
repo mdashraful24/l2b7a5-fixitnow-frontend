@@ -39,7 +39,7 @@ const Pagination: React.FC<PaginationProps> = ({
     return (
         <nav
             aria-label="Pagination"
-            className="flex flex-col items-center justify-between gap-4 border-t border-border/70 pt-6 sm:flex-row"
+            className="flex flex-col items-center justify-between gap-4 pt-6 sm:flex-row"
         >
             <p className="text-sm text-muted-foreground">
                 Showing <span className="font-semibold text-foreground">{firstItem}</span> to{" "}
