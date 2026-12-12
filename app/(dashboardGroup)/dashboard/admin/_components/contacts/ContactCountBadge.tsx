@@ -2,7 +2,7 @@
 
 import { getContacts } from "@/app/(publicGroup)/_actions/contact";
 import { useEffect, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, AlertCircle } from "lucide-react";
 import Link from "next/link";
 
@@ -44,17 +44,17 @@ const ContactCountBadge = ({ className }: ContactCountBadgeProps) => {
     if (loading) {
         return (
             <Card className={`border-border/80 bg-card p-5 shadow-sm ${className ?? ""}`}>
-                <CardHeader className="flex flex-row items-center justify-between p-0">
+                <CardHeader className="flex flex-row justify-between p-0">
                     <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                         Messages
+                        <div>
+                            <p className="text-2xl font-semibold tracking-tight text-foreground">...</p>
+                        </div>
                     </CardTitle>
                     <div className="grid size-10 place-items-center rounded-lg bg-blue-500/10">
                         <Mail className="size-5 text-blue-600 dark:text-blue-400" />
                     </div>
                 </CardHeader>
-                <CardContent className="p-0 pt-4">
-                    <p className="text-2xl font-semibold tracking-tight text-foreground">...</p>
-                </CardContent>
             </Card>
         );
     }
