@@ -56,7 +56,7 @@ export default async function AdminDashboardPage() {
                 }
             />
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 <StatCard
                     label="Total Revenue"
                     value={`$${totalRevenue.toLocaleString()}`}
@@ -95,7 +95,7 @@ export default async function AdminDashboardPage() {
                 />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
                 <StatCard
                     label="Requested"
                     value={bookings.requestedBookings}

@@ -65,7 +65,7 @@ export default async function CustomerDashboardPage() {
                 }
             />
 
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-6 lg:grid-cols-3 xl:grid-cols-5">
                 {statCards.map((item) => (
                     <StatCard
                         key={item.label}
@@ -80,7 +80,7 @@ export default async function CustomerDashboardPage() {
                     value={`$${stats.earnings.toFixed(2)}`}
                     icon={CalendarDays}
                     tone="emerald"
-                    hint={`${stats.completed} completed bookings`}
+                    // hint={`${stats.completed} completed bookings`}
                 />
             </div>
 
@@ -91,7 +91,6 @@ export default async function CustomerDashboardPage() {
                 weeklyTrend={weeklyTrend}
                 servicePopularity={servicePopularity}
             />
-
         </div>
     );
 }

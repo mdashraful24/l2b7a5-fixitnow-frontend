@@ -62,29 +62,26 @@ const ContactCountBadge = ({ className }: ContactCountBadgeProps) => {
     return (
         <Link href="/dashboard/admin/contacts" className="block">
             <Card className={`border-border/80 bg-card p-5 shadow-sm transition-shadow hover:shadow-md ${className ?? ""}`}>
-                <CardHeader className="flex flex-row items-center justify-between p-0">
+                <CardHeader className="flex flex-row justify-between p-0">
                     <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                         Messages
+                        <div className="mt-4 flex items-center gap-2">
+                            <p className="text-2xl font-semibold tracking-tight text-foreground">{count}</p>
+                            {unrepliedCount !== null && (
+                                <div className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${unrepliedCount > 0
+                                        ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                                        : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                    }`}>
+                                    <AlertCircle className="size-3" />
+                                    {unrepliedCount > 0 ? `${unrepliedCount} pending` : "All replied"}
+                                </div>
+                            )}
+                        </div>
                     </CardTitle>
                     <div className="grid size-10 place-items-center rounded-lg bg-blue-500/10">
                         <Mail className="size-5 text-blue-600 dark:text-blue-400" />
                     </div>
                 </CardHeader>
-                <CardContent className="p-0 pt-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-2xl font-semibold tracking-tight text-foreground">{count}</p>
-                        {unrepliedCount !== null && (
-                            <div className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
-                                unrepliedCount > 0
-                                    ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                    : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                            }`}>
-                                <AlertCircle className="size-3" />
-                                {unrepliedCount > 0 ? `${unrepliedCount} pending` : "All replied"}
-                            </div>
-                        )}
-                    </div>
-                </CardContent>
             </Card>
         </Link>
     );

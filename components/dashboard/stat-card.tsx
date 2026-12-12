@@ -30,7 +30,7 @@ export function StatCard({ label, value, icon: Icon, tone = "blue", hint, trend 
                     <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                         {label}
                     </p>
-                    <p className="mt-3 truncate text-2xl font-semibold tracking-tight text-foreground">{value}</p>
+                    <p className="mt-3 text-xl font-semibold tracking-tight text-foreground">{value}</p>
                 </div>
                 <span className={`grid size-10 shrink-0 place-items-center rounded-lg ${toneClasses[tone]}`}>
                     <Icon className="size-5" />
