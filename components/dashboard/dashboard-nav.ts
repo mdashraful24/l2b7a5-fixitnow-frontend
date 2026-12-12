@@ -25,16 +25,20 @@ export type DashboardNavGroup = {
     items: DashboardNavItem[];
 };
 
+const customerPrefix = "/dashboard/customer";
+const technicianPrefix = "/dashboard/technician";
+const adminPrefix = "/dashboard/admin";
+
 export const dashboardNav: Record<DashboardRole, DashboardNavGroup[]> = {
     ADMIN: [
         {
             label: "Workspace",
             items: [
-                { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard, exact: true },
-                { href: "/dashboard/admin/users", label: "Users", icon: Users },
-                { href: "/dashboard/admin/bookings", label: "Bookings", icon: CalendarDays },
-                { href: "/dashboard/admin/categories", label: "Categories", icon: FolderTree },
-                { href: "/dashboard/admin/contacts", label: "Messages", icon: Mail, exact: true },
+                { href: `${adminPrefix}`, label: "Overview", icon: LayoutDashboard, exact: true },
+                { href: `${adminPrefix}/users`, label: "Users", icon: Users },
+                { href: `${adminPrefix}/bookings`, label: "Bookings", icon: CalendarDays },
+                { href: `${adminPrefix}/categories`, label: "Categories", icon: FolderTree },
+                { href: `${adminPrefix}/contacts`, label: "Messages", icon: Mail, exact: true },
             ],
         },
     ],
@@ -42,9 +46,9 @@ export const dashboardNav: Record<DashboardRole, DashboardNavGroup[]> = {
         {
             label: "Workspace",
             items: [
-                { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard, exact: true },
-                { href: "/dashboard/customer/bookings", label: "My Bookings", icon: CalendarDays },
-                { href: "/dashboard/customer/contacts", label: "Support", icon: MessageCircle, exact: true },
+                { href: `${customerPrefix}`, label: "Overview", icon: LayoutDashboard, exact: true },
+                { href: `${customerPrefix}/bookings`, label: "My Bookings", icon: CalendarDays },
+                { href: `${customerPrefix}/contacts`, label: "Support", icon: MessageCircle, exact: true },
             ],
         },
         {
@@ -56,11 +60,11 @@ export const dashboardNav: Record<DashboardRole, DashboardNavGroup[]> = {
         {
             label: "Workspace",
             items: [
-                { href: "/dashboard/technician", label: "Overview", icon: LayoutDashboard, exact: true },
-                { href: "/dashboard/technician/bookings", label: "Bookings", icon: CalendarDays },
-                { href: "/dashboard/technician/availability", label: "Availability", icon: Clock3 },
-                { href: "/dashboard/technician/services", label: "Services", icon: Wrench },
-                { href: "/dashboard/technician/contacts", label: "Support", icon: Mail },
+                { href: `${technicianPrefix}`, label: "Overview", icon: LayoutDashboard, exact: true },
+                { href: `${technicianPrefix}/bookings`, label: "Bookings", icon: CalendarDays },
+                { href: `${technicianPrefix}/availability`, label: "Availability", icon: Clock3 },
+                { href: `${technicianPrefix}/services`, label: "Services", icon: Wrench },
+                { href: `${technicianPrefix}/contacts`, label: "Support", icon: Mail },
             ],
         },
     ],
@@ -77,18 +81,18 @@ export const dashboardQuickLinks: Record<
     { profile: string; updateProfile: string; activity: string }
 > = {
     ADMIN: {
-        profile: "/dashboard/admin/profile",
-        updateProfile: "/dashboard/admin/update-profile",
-        activity: "/dashboard/admin/bookings",
+        profile: `${adminPrefix}/profile`,
+        updateProfile: `${adminPrefix}/update-profile`,
+        activity: `${adminPrefix}/bookings`,
     },
     CUSTOMER: {
-        profile: "/dashboard/customer/profile",
-        updateProfile: "/dashboard/customer/update-profile",
-        activity: "/dashboard/customer/bookings",
+        profile: `${customerPrefix}/profile`,
+        updateProfile: `${customerPrefix}/update-profile`,
+        activity: `${customerPrefix}/bookings`,
     },
     TECHNICIAN: {
-        profile: "/dashboard/technician/profile",
-        updateProfile: "/dashboard/technician/updated-profile",
-        activity: "/dashboard/technician/bookings",
+        profile: `${technicianPrefix}/profile`,
+        updateProfile: `${technicianPrefix}/updated-profile`,
+        activity: `${technicianPrefix}/bookings`,
     },
 };

@@ -138,11 +138,16 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                 <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{user.name || "User"}</p>
                     {/* <p className="truncate text-xs text-muted-foreground">{user.email || "No email"}</p> */}
+                    <span
+                        className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${roleBadgeClass[role]}`}
+                    >
+                        {role.toLowerCase()}
+                    </span>
                 </div>
             )}
             {!isCollapsed && (
                 <ChevronUp
-                    className={`size-4 shrink-0 text-muted-foreground transition-transform duration-200 ${userMenuOpen ? "rotate-180" : ""
+                    className={`size-6 shrink-0 text-muted-foreground transition-transform duration-200 ${userMenuOpen ? "rotate-180" : ""
                         }`}
                 />
             )}
@@ -260,11 +265,11 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                     </p>
                                 </div>
                             </div>
-                            <span
+                            {/* <span
                                 className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${roleBadgeClass[role]}`}
                             >
                                 {role.toLowerCase()}
-                            </span>
+                            </span> */}
                         </div>
 
                         <div className="my-1 h-px bg-border" />
@@ -338,7 +343,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                             setTheme(option.value);
                                             setUserMenuOpen(false);
                                         }}
-                                        className={`flex flex-col items-center gap-1 rounded-lg px-1 py-2 text-[11px] font-medium transition-colors ${active
+                                        className={`flex flex-col items-center gap-1 rounded-lg px-1 py-2 text-[11px] font-medium cursor-pointer transition-colors ${active
                                             ? "bg-primary/10 text-primary"
                                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                             }`}
@@ -355,7 +360,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                             type="button"
                             role="menuitem"
                             onClick={handleLogout}
-                            className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
+                            className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium cursor-pointer text-destructive transition-colors hover:bg-destructive/10"
                         >
                             <LogOut className="size-4" />
                             Log out
