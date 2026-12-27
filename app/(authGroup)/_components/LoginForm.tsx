@@ -162,7 +162,7 @@ const LoginForm = () => {
 
                 router.refresh();
             });
-        } catch (error) {
+        } catch {
             toast.error("Google login failed. Please try again.");
             setIsGoogleLogin(false);
         }
@@ -217,7 +217,7 @@ const LoginForm = () => {
                     toast.error(result?.message || "Quick login failed");
                 }
             });
-        } catch (error) {
+        } catch {
             setIsQuickLogin(false);
             setActiveQuickRole(null);
             toast.error("Login failed. Please try again.");
@@ -331,29 +331,53 @@ const LoginForm = () => {
 
                         {/* Google Login Button */}
                         <div className="flex justify-center w-full">
-                            {isGoogleLogin ? (
+                            {isGoogleLogin || isQuickLogin || isLoggingIn ? (
                                 <Button
                                     type="button"
                                     variant="outline"
                                     disabled
-                                    className="w-full"
+                                    className="w-full h-11 gap-2"
                                 >
-                                    <div className="size-4 mr-2 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                                    {isGoogleLogin ? "Google login in progress..." : "Please wait..."}
+                                    <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                                    {isGoogleLogin
+                                        ? "Google login in progress..."
+                                        : isQuickLogin
+                                            ? "Quick login in progress..."
+                                            : "Please wait..."}
                                 </Button>
                             ) : (
-                                <div className="flex justify-center w-full relative">
-                                    {isQuickLogin || isLoggingIn ? (
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            disabled
-                                            className="w-full opacity-50 cursor-not-allowed"
+                                <div className="relative w-full">
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        className="w-full h-11 gap-2 text-sm font-semibold"
+                                    >
+                                        <svg
+                                            aria-hidden="true"
+                                            className="size-4"
+                                            viewBox="0 0 24 24"
+                                            xmlns="http://www.w3.org/2000/svg"
                                         >
-                                            <div className="size-4 mr-2 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                                            {isQuickLogin ? "Quick login in progress..." : "Please wait..."}
-                                        </Button>
-                                    ) : (
+                                            <path
+                                                fill="#4285F4"
+                                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.05 5.05 0 0 1-2.2 3.31v2.77h3.57c2.08-1.92 3.27-4.75 3.27-8.09z"
+                                            />
+                                            <path
+                                                fill="#34A853"
+                                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.85 0-5.27-1.92-6.13-4.51H2.18v2.84A11 11 0 0 0 12 23z"
+                                            />
+                                            <path
+                                                fill="#FBBC05"
+                                                d="M5.87 14.12a6.6 6.6 0 0 1-.34-2.12c0-.74.13-1.45.34-2.12V7.04H2.18A11 11 0 0 0 1 12c0 1.78.43 3.46 1.18 4.96l3.69-2.84z"
+                                            />
+                                            <path
+                                                fill="#EA4335"
+                                                d="M12 5.25c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.53 10.53 0 0 0 12 1 11 11 0 0 0 2.18 7.04l3.69 2.84C6.73 7.17 9.15 5.25 12 5.25z"
+                                            />
+                                        </svg>
+                                        Continue with Google
+                                    </Button>
+                                    <div className="absolute inset-0 z-10 overflow-hidden rounded-md opacity-0 [&>div]:h-full [&>div]:w-full">
                                         <GoogleLogin
                                             onSuccess={(credentialResponse) => {
                                                 if (!credentialResponse.credential) {
@@ -374,7 +398,7 @@ const LoginForm = () => {
                                             shape="pill"
                                             logo_alignment="center"
                                         />
-                                    )}
+                                    </div>
                                 </div>
                             )}
                         </div>
