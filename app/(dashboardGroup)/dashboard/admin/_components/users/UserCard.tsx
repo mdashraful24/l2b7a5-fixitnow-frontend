@@ -102,7 +102,7 @@ export function UsersCard({ user }: UsersCardProps) {
     return (
         <div
             onClick={handleViewDetails}
-            className="group relative bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden cursor-pointer flex flex-col h-full"
+            className="group relative bg-white dark:bg-card rounded-xl border border-zinc-200 dark:border-border shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden cursor-pointer flex flex-col h-full"
         >
             {/* Gradient Top Bar */}
             <div className={`h-1 w-full bg-linear-to-r ${statusConfig.color} from-${statusConfig.color}/50 to-${statusConfig.color} shrink-0`} />
@@ -120,7 +120,7 @@ export function UsersCard({ user }: UsersCardProps) {
                                 {roleConfig.label}
                             </div>
                         </div>
-                        <div className="flex items-center gap-1.5 mt-1 text-sm text-gray-700 dark:text-gray-300">
+                        <div className="flex items-center gap-1.5 mt-1 text-sm text-gray-700 dark:text-slate-300/85">
                             <Mail className="h-3.5 w-3.5 shrink-0" />
                             <span className="truncate">{user.email}</span>
                         </div>
@@ -141,18 +141,18 @@ export function UsersCard({ user }: UsersCardProps) {
                             <div className="bg-gray-50 dark:bg-zinc-800/50 rounded-lg p-3 flex-1">
                                 <div className="space-y-2 h-full">
                                     <div className="flex items-start gap-2">
-                                        <Briefcase className="h-4 w-4 mt-0.5 shrink-0 text-gray-600 dark:text-gray-400" />
+                                        <Briefcase className="h-4 w-4 mt-0.5 shrink-0 text-gray-600 dark:text-slate-300/85" />
                                         <div>
                                             <p className="text-sm font-medium line-clamp-1 text-gray-900 dark:text-white">
                                                 {user.technicianProfile.bio}
                                             </p>
-                                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                                 {user.technicianProfile.experience} experience
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300/85">
                                         <MapPin className="h-3.5 w-3.5 shrink-0" />
                                         <span>{user.technicianProfile.location}</span>
                                     </div>
@@ -179,7 +179,7 @@ export function UsersCard({ user }: UsersCardProps) {
                         </>
                     ) : (
                         <div className="bg-gray-50 dark:bg-zinc-800/50 rounded-lg p-3 flex-1 flex items-center">
-                            <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                            <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300/85">
                                 <User className="h-4 w-4" />
                                 <span>Regular user account</span>
                             </div>
@@ -188,7 +188,7 @@ export function UsersCard({ user }: UsersCardProps) {
 
                     {/* Footer Info */}
                     <div className="flex items-center justify-between pt-3 mt-3 border-t border-zinc-100 dark:border-zinc-800 shrink-0">
-                        <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+                        <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-300/85">
                             <Calendar className="h-3 w-3" />
                             <span>Joined {new Date(user.createdAt).toLocaleDateString('en-US', {
                                 month: 'short',

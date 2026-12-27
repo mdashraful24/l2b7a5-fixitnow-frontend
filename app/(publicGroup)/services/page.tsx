@@ -24,14 +24,14 @@ export default async function ServicesPage({
                 <div className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-sky-400/10 blur-3xl" />
 
                 <div className="relative mx-auto max-w-3xl text-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 dark:bg-primary/95 px-3 py-1 text-xs font-semibold text-primary dark:text-primary-foreground">
                         <Sparkles className="size-3.5" />
                         Trusted local professionals
                     </span>
                     <h1 className="mt-5 text-3xl font-bold tracking-tight text-foreground md:text-5xl">
                         Find the right service, faster
                     </h1>
-                    <p className="mx-auto mt-3 max-w-3xl text-sm text-muted-foreground md:text-base">
+                    <p className="mx-auto mt-3 max-w-3xl text-sm text-muted-foreground dark:text-slate-300/85 md:text-base">
                         Compare skilled technicians, check ratings and pricing, and book the service that fits your needs.
                     </p>
 
@@ -41,9 +41,9 @@ export default async function ServicesPage({
                         />
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground md:text-sm">
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground dark:text-slate-300/85 md:text-sm">
                         <span className="inline-flex items-center gap-1.5">
-                            <ShieldCheck className="size-4 text-emerald-500" />
+                            <ShieldCheck className="size-4 text-emerald-500 dark:text-emerald-300" />
                             Verified technicians
                         </span>
                         <span className="inline-flex items-center gap-1.5">
@@ -58,12 +58,12 @@ export default async function ServicesPage({
                 <aside className="hidden lg:block">
                     <div className="no-scrollbar sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-border/70 bg-card/70 p-5 shadow-sm backdrop-blur-sm">
                         <div className="mb-5 flex items-center gap-2 border-b border-border/70 pb-4">
-                            <span className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                            <span className="flex size-8 items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground">
                                 <SlidersHorizontal className="size-4" />
                             </span>
                             <div>
                                 <h2 className="text-sm font-semibold text-foreground">Filters</h2>
-                                <p className="text-xs text-muted-foreground">Refine your results</p>
+                                <p className="text-xs text-muted-foreground dark:text-slate-300/85">Refine your results</p>
                             </div>
                         </div>
                         <ServiceFilters categories={categories} />
@@ -74,7 +74,7 @@ export default async function ServicesPage({
                     <div className="lg:hidden mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-card/60 px-4 py-3 shadow-sm">
                         <div>
                             <p className="text-sm font-semibold text-foreground">Browse services</p>
-                            <p className="text-xs text-muted-foreground">Sort and refine your search</p>
+                            <p className="text-xs text-muted-foreground dark:text-slate-300/85">Sort and refine your search</p>
                         </div>
                         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
                             <ServiceFilterSheet categories={categories} />

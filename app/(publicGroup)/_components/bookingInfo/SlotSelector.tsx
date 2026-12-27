@@ -17,8 +17,8 @@ export function SlotSelector({ availableSlots, selectedSlot, onSelectSlot }: Slo
                 <h2 className="mb-1 text-base font-semibold text-foreground">
                     Step 1: Choose an Availability Slot
                 </h2>
-                <p className="mb-4 text-sm text-muted-foreground">Select the technician&apos;s available time window.</p>
-                <div className="rounded-lg border border-dashed border-gray-300 dark:border-gray-600 p-6 text-center text-sm text-muted-foreground">
+                <p className="mb-4 text-sm text-muted-foreground dark:text-slate-300/85">Select the technician&apos;s available time window.</p>
+                <div className="rounded-lg border border-dashed border-gray-300 dark:border-gray-600 p-6 text-center text-sm text-muted-foreground dark:text-slate-300/85">
                     No available slots for this technician right now.
                 </div>
             </div>
@@ -30,7 +30,7 @@ export function SlotSelector({ availableSlots, selectedSlot, onSelectSlot }: Slo
             <h2 className="mb-1 text-base font-semibold text-foreground">
                 Step 1: Choose an Availability Slot
             </h2>
-            <p className="mb-4 text-sm text-muted-foreground">Select the technician&apos;s available time window.</p>
+            <p className="mb-4 text-sm text-muted-foreground dark:text-slate-300/85">Select the technician&apos;s available time window.</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {availableSlots.map((slot) => (
                     <button
@@ -45,11 +45,11 @@ export function SlotSelector({ availableSlots, selectedSlot, onSelectSlot }: Slo
                         <span className="font-semibold text-foreground">
                             {formatDate(slot.startAt)}
                         </span>
-                        <span className="mt-1 text-sm text-muted-foreground">
+                        <span className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">
                             {formatTime(slot.startAt)} – {formatTime(slot.endAt)}
                         </span>
                         {selectedSlot?.id === slot.id && (
-                            <CheckCircle className="mt-2 h-4 w-4 text-primary" />
+                            <CheckCircle className="mt-2 h-4 w-4 text-primary dark:text-blue-500" />
                         )}
                     </button>
                 ))}

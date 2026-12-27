@@ -20,13 +20,13 @@ export function CategoriesTableRow({ category, index }: CategoriesTableRowProps)
 
     return (
         <TableRow className="group hover:bg-muted/50 transition-colors">
-            <TableCell className="font-medium text-muted-foreground">
+            <TableCell className="font-medium text-muted-foreground dark:text-slate-300/85">
                 {index + 1}
             </TableCell>
 
             <TableCell>
                 <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden text-primary flex-shrink-0">
+                    <div className="h-8 w-8 rounded-lg bg-primary/10 dark:bg-primary/95 flex items-center justify-center overflow-hidden text-primary dark:text-primary-foreground flex-shrink-0">
                         {categoryImage && !imageError ? (
                             <Image
                                 src={categoryImage}
@@ -45,7 +45,7 @@ export function CategoriesTableRow({ category, index }: CategoriesTableRowProps)
                 </div>
             </TableCell>
 
-            <TableCell className="max-w-[200px] truncate text-muted-foreground">
+            <TableCell className="max-w-[200px] truncate text-muted-foreground dark:text-slate-300/85">
                 {category.description || "-"}
             </TableCell>
 
@@ -58,7 +58,7 @@ export function CategoriesTableRow({ category, index }: CategoriesTableRowProps)
                 </Badge>
             </TableCell>
 
-            <TableCell className="text-muted-foreground whitespace-nowrap">
+            <TableCell className="text-muted-foreground dark:text-slate-300/85 whitespace-nowrap">
                 {new Date(category.createdAt).toLocaleDateString()}
             </TableCell>
 

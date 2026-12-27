@@ -87,7 +87,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 {mode === "edit" ? (
-                    <button className="flex items-center gap-1 rounded-lg border border-blue-400 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 cursor-pointer">
+                    <button className="flex items-center gap-1 rounded-lg border border-blue-400 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-700 dark:text-blue-500 transition hover:bg-blue-100 cursor-pointer">
                         <PencilIcon className="h-4 w-4" />
                         Edit Review
                     </button>
@@ -141,7 +141,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
                                 );
                             })}
                         </div>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-gray-500 dark:text-slate-300/85">
                             {rating > 0 ? `${rating} out of 5 stars` : "Select a rating"}
                         </p>
                         {state?.fieldErrors?.rating && (
@@ -151,7 +151,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
 
                     {/* Comment */}
                     <div className="space-y-2">
-                        <Label htmlFor="comment">Comment <span className="text-gray-400 text-xs">(optional)</span></Label>
+                        <Label htmlFor="comment">Comment <span className="text-gray-400 dark:text-slate-300/85 text-xs">(optional)</span></Label>
                         <Textarea
                             id="comment"
                             name="comment"
@@ -165,17 +165,17 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
                         {state?.fieldErrors?.comment && (
                             <p className="text-sm text-red-500">{state.fieldErrors.comment}</p>
                         )}
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-gray-400 dark:text-slate-300/85">
                             {comment.length}/500 characters
                         </p>
                     </div>
 
                     {/* Technician Info */}
-                    <div className="rounded-lg bg-gray-50 p-3 text-sm">
-                        <p className="text-gray-600">
+                    <div className="rounded-lg bg-gray-50 dark:bg-muted/40 p-3 text-sm">
+                        <p className="text-gray-600 dark:text-slate-300/85">
                             <span className="font-medium">Technician:</span> {booking.technician?.user?.name}
                         </p>
-                        <p className="text-gray-600">
+                        <p className="text-gray-600 dark:text-slate-300/85">
                             <span className="font-medium">Service:</span> {booking.service?.title}
                         </p>
                     </div>

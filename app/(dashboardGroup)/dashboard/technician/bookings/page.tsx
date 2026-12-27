@@ -103,7 +103,7 @@ export default async function TechnicianBookingsPage({
                             href={href}
                             className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-all border ${isActive
                                 ? "border-primary bg-primary text-primary-foreground"
-                                : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-primary"
+                                : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-primary dark:hover:text-blue-500"
                                 }`}
                         >
                             <tab.icon className="h-4 w-4" />
@@ -140,7 +140,7 @@ export default async function TechnicianBookingsPage({
                                             )}
                                         </div>
 
-                                        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+                                        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground dark:text-slate-300/85">
                                             <span className="flex items-center gap-1.5">
                                                 <User2 className="h-4 w-4" />
                                                 {booking.customer?.name || "Customer"}
@@ -248,7 +248,7 @@ export default async function TechnicianBookingsPage({
 //         <div className="space-y-6">
 //             <div className="flex flex-col gap-4 rounded-2xl border bg-white p-6 shadow-sm lg:flex-row lg:items-center lg:justify-between">
 //                 <div>
-//                     <p className="text-sm font-medium text-primary">Booking management</p>
+//                     <p className="text-sm font-medium text-primary dark:text-blue-500">Booking management</p>
 //                     <h1 className="mt-1 text-2xl font-bold text-gray-900">Incoming booking requests</h1>
 //                     <p className="mt-1 text-sm text-gray-500">Accept, decline, start, and complete assigned jobs from one place.</p>
 //                 </div>
@@ -286,7 +286,7 @@ export default async function TechnicianBookingsPage({
 //                             className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-all border ${
 //                                 isActive
 //                                     ? "border-primary bg-primary text-white"
-//                                     : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary"
+//                                     : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 hover:text-primary dark:hover:text-blue-500"
 //                             }`}
 //                         >
 //                             <tab.icon className="h-4 w-4" />
@@ -341,7 +341,7 @@ export default async function TechnicianBookingsPage({
 //                                 </div>
 
 //                                 <div className="space-y-3 lg:min-w-56 lg:text-right">
-//                                     <p className="text-2xl font-bold text-primary">${booking.totalAmount}</p>
+//                                     <p className="text-2xl font-bold text-primary dark:text-blue-500">${booking.totalAmount}</p>
 //                                     {/* <TechnicianBookingActions bookingId={booking.id} currentStatus={booking.status} /> */}
 //                                 </div>
 //                             </div>

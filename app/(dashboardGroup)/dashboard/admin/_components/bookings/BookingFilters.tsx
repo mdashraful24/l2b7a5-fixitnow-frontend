@@ -75,12 +75,12 @@ export function BookingFilters({ stats }: BookingFiltersProps) {
             
             {/* {hasFilters && activeFilter && (
                 <div className="flex items-center gap-3 text-sm">
-                    <span className="text-muted-foreground">
+                    <span className="text-muted-foreground dark:text-slate-300/85">
                         Showing: <span className="font-medium text-foreground">
                             {activeFilter.label}
                         </span>
                         {activeFilter.count > 0 && (
-                            <span className="ml-1 text-muted-foreground">
+                            <span className="ml-1 text-muted-foreground dark:text-slate-300/85">
                                 ({activeFilter.count} bookings)
                             </span>
                         )}

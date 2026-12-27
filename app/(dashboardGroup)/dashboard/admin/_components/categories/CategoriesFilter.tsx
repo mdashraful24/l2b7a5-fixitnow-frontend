@@ -68,18 +68,18 @@ export function CategoriesFilter() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:gap-10">
                 {/* Search Input */}
                 <div className="relative flex-1 min-w-50">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground dark:text-slate-300/85" />
                     <input
                         type="text"
                         value={searchTerm}
                         onChange={(e) => handleSearchChange(e.target.value)}
                         placeholder="Search categories by name..."
-                        className="w-full rounded-lg border border-input bg-background pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-colors"
+                        className="w-full rounded-lg border border-input bg-background dark:bg-card pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-colors"
                     />
                     {searchTerm && (
                         <button
                             onClick={() => handleSearchChange("")}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground dark:text-slate-300/85 hover:text-foreground"
                         >
                             <X className="h-4 w-4" />
                         </button>
@@ -88,7 +88,7 @@ export function CategoriesFilter() {
 
                 {/* Status Filter */}
                 <div className="flex items-center gap-2">
-                    {/* <span className="text-sm text-muted-foreground whitespace-nowrap">Status:</span> */}
+                    {/* <span className="text-sm text-muted-foreground dark:text-slate-300/85 whitespace-nowrap">Status:</span> */}
                     <div className="flex rounded-lg border border-input overflow-hidden">
                         {statusOptions.map((option) => (
                             <button
@@ -121,14 +121,14 @@ export function CategoriesFilter() {
             {/* Active Filters Display */}
             {/* {hasFilters && (
                 <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="text-muted-foreground">Filters applied:</span>
+                    <span className="text-muted-foreground dark:text-slate-300/85">Filters applied:</span>
                     {currentSearchTerm && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/10 text-primary rounded-full text-xs">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground rounded-full text-xs">
                             Search: {currentSearchTerm}
                         </span>
                     )}
                     {currentStatus && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/10 text-primary rounded-full text-xs">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground rounded-full text-xs">
                             Status: {currentStatus === "true" ? "Active" : "Inactive"}
                         </span>
                     )}

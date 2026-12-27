@@ -24,7 +24,7 @@ export async function TechServiceList({
 
     if (!result.success || services.length === 0) {
         return (
-            <p className="py-12 text-center text-muted-foreground">
+            <p className="py-12 text-center text-muted-foreground dark:text-slate-300/85">
                 You haven&apos;t created any services yet.
             </p>
         );

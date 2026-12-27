@@ -58,7 +58,7 @@ export default function NotFound() {
                             </p>
                         </div>
 
-                        <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                        <p className="text-base md:text-lg text-slate-600 dark:text-slate-300/85 max-w-md mx-auto leading-relaxed">
                             We couldn&apos;t find what you&apos;re looking for. The page might have been moved or doesn&apos;t exist anymore.
                         </p>
                     </div>

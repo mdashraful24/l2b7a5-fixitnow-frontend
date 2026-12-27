@@ -16,7 +16,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
                 <AlertCircle className="h-14 w-14 text-red-500" />
                 <p className="text-lg font-medium text-foreground">Missing service ID</p>
-                <Link href="/services" className="text-primary underline">Browse Services</Link>
+                <Link href="/services" className="text-primary dark:text-blue-500 underline">Browse Services</Link>
             </div>
         );
     }
@@ -28,7 +28,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
                 <AlertCircle className="h-14 w-14 text-red-500" />
                 <p className="text-lg font-medium text-foreground">Service not found</p>
-                <Link href="/services" className="text-primary underline">Browse Services</Link>
+                <Link href="/services" className="text-primary dark:text-blue-500 underline">Browse Services</Link>
             </div>
         );
     }
@@ -40,7 +40,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
             <div className="container mx-auto space-y-6 px-4 py-8">
                 <Link
                     href="/services"
-                    className="mb-6 inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-blue-600 transition-colors"
+                    className="mb-6 inline-flex items-center gap-2 text-sm text-foreground/80 hover:text-blue-600 dark:hover:text-blue-500 transition-colors"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to Services
@@ -251,7 +251,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 //             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
 //                 <AlertCircle className="h-14 w-14 text-red-500" />
 //                 <p className="text-lg font-medium text-gray-700">{error || "Service or technician not found."}</p>
-//                 <Link href="/services" className="text-primary underline">Browse Services</Link>
+//                 <Link href="/services" className="text-primary dark:text-blue-500 underline">Browse Services</Link>
 //             </div>
 //         );
 //     }
@@ -262,7 +262,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 //                 {/* Back link */}
 //                 <Link
 //                     href="/services"
-//                     className="mb-6 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors"
+//                     className="mb-6 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-primary dark:hover:text-blue-500 transition-colors"
 //                 >
 //                     <ArrowLeft className="h-4 w-4" />
 //                     Back to Services
@@ -281,7 +281,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 //                             <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">Service Details</h2>
 //                             <div className="flex items-start gap-4">
 //                                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-//                                     <Wrench className="h-6 w-6 text-primary" />
+//                                     <Wrench className="h-6 w-6 text-primary dark:text-blue-500" />
 //                                 </div>
 //                                 <div>
 //                                     <h3 className="font-semibold text-gray-900">{service.title}</h3>
@@ -290,7 +290,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 //                                         <span className="flex items-center gap-1 text-gray-600">
 //                                             <Clock className="h-3.5 w-3.5" /> {service.duration} min
 //                                         </span>
-//                                         <span className="flex items-center gap-1 font-semibold text-primary">
+//                                         <span className="flex items-center gap-1 font-semibold text-primary dark:text-blue-500">
 //                                             <DollarSign className="h-3.5 w-3.5" /> ${service.price}
 //                                         </span>
 //                                     </div>
@@ -303,7 +303,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 //                             <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">Technician</h2>
 //                             <div className="flex items-center gap-3">
 //                                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10">
-//                                     <User className="h-6 w-6 text-primary" />
+//                                     <User className="h-6 w-6 text-primary dark:text-blue-500" />
 //                                 </div>
 //                                 <div>
 //                                     <p className="font-semibold text-gray-900">{technician.user.name}</p>
@@ -378,7 +378,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 //                                                     {formatTime(slot.startAt)} – {formatTime(slot.endAt)}
 //                                                 </span>
 //                                                 {selectedSlot?.id === slot.id && (
-//                                                     <CheckCircle className="mt-2 h-4 w-4 text-primary" />
+//                                                     <CheckCircle className="mt-2 h-4 w-4 text-primary dark:text-blue-500" />
 //                                                 )}
 //                                             </button>
 //                                         ))}

@@ -223,7 +223,7 @@ function getServicePopularity(bookings: IBooking[]) {
 //                 <div>
 //                     <p className="text-sm font-medium text-primary dark:text-blue-500">Customer dashboard</p>
 //                     <h1 className="mt-1 text-2xl font-bold text-foreground">Dashboard Overview</h1>
-//                     <p className="mt-1 text-sm text-muted-foreground">Manage all your service bookings here.</p>
+//                     <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">Manage all your service bookings here.</p>
 //                 </div>
 //                 <Link
 //                     href="/services"
@@ -272,9 +272,9 @@ function getServicePopularity(bookings: IBooking[]) {
 //                 <div className="mt-6 space-y-4">
 //                     {bookings.length === 0 ? (
 //                         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card py-16 text-center">
-//                             <CalendarDays className="h-12 w-12 text-muted-foreground" />
+//                             <CalendarDays className="h-12 w-12 text-muted-foreground dark:text-slate-300/85" />
 //                             <h3 className="mt-4 text-lg font-semibold text-foreground">No bookings found</h3>
-//                             <p className="mt-1 text-sm text-muted-foreground">
+//                             <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">
 //                                 {activeStatus === "ALL"
 //                                     ? "You haven't booked any services yet."
 //                                     : `No ${activeStatus.toLowerCase()} bookings.`}

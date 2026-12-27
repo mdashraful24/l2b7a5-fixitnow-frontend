@@ -42,7 +42,7 @@ async function PaymentCancelContent({
                     <XCircle className="h-12 w-12 text-red-600 dark:text-red-400" />
                 </div>
                 <h1 className="text-3xl font-bold text-foreground">Payment Cancelled</h1>
-                <p className="mt-3 text-muted-foreground">
+                <p className="mt-3 text-muted-foreground dark:text-slate-300/85">
                     Your payment was not completed. You can try again or contact support if you need assistance.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">

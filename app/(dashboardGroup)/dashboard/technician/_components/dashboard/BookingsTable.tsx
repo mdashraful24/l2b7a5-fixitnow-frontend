@@ -67,7 +67,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
     const getStatusColor = (status: string) => {
         const colors: Record<string, string> = {
             'COMPLETED': 'text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400',
-            'IN_PROGRESS': 'text-blue-600 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-400',
+            'IN_PROGRESS': 'text-blue-600 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-500',
             'REQUESTED': 'text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20 dark:text-yellow-400',
             'ACCEPTED': 'text-purple-600 bg-purple-50 dark:bg-purple-900/20 dark:text-purple-400',
             'CANCELLED': 'text-red-600 bg-red-50 dark:bg-red-900/20 dark:text-red-400',
@@ -123,10 +123,10 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
         return (
             <div className="flex flex-col items-center justify-center py-12 text-center">
                 <div className="rounded-full bg-muted p-4 mb-4">
-                    <Calendar className="h-8 w-8 text-muted-foreground" />
+                    <Calendar className="h-8 w-8 text-muted-foreground dark:text-slate-300/85" />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground">No bookings yet</h3>
-                <p className="text-sm text-muted-foreground mt-1">
+                <p className="text-sm text-muted-foreground dark:text-slate-300/85 mt-1">
                     Your bookings will appear here once customers start booking your services.
                 </p>
             </div>
@@ -137,13 +137,13 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
         <div className="space-y-4">
             {/* Search Bar */}
             {/* <div className="relative">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground dark:text-slate-300/85" />
                 <input
                     type="text"
                     placeholder="Search bookings..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full rounded-lg border border-border bg-background pl-10 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full rounded-lg border border-border bg-background dark:bg-card pl-10 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
             </div> */}
 
@@ -153,7 +153,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
                     <thead>
                         <tr className="border-b border-border">
                             <th
-                                className="px-4 py-3 text-left font-semibold text-muted-foreground cursor-pointer hover:text-foreground"
+                                className="px-4 py-3 text-left font-semibold text-muted-foreground dark:text-slate-300/85 cursor-pointer hover:text-foreground"
                                 onClick={() => handleSort('date')}
                             >
                                 <div className="flex items-center gap-1">
@@ -162,7 +162,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
                                 </div>
                             </th>
                             <th
-                                className="px-4 py-3 text-left font-semibold text-muted-foreground cursor-pointer hover:text-foreground"
+                                className="px-4 py-3 text-left font-semibold text-muted-foreground dark:text-slate-300/85 cursor-pointer hover:text-foreground"
                                 onClick={() => handleSort('customer')}
                             >
                                 <div className="flex items-center gap-1">
@@ -170,11 +170,11 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
                                     <SortIcon field="customer" currentField={sortField} currentOrder={sortOrder} />
                                 </div>
                             </th>
-                            <th className="px-4 py-3 text-left font-semibold text-muted-foreground">
+                            <th className="px-4 py-3 text-left font-semibold text-muted-foreground dark:text-slate-300/85">
                                 Service
                             </th>
                             <th
-                                className="px-4 py-3 text-left font-semibold text-muted-foreground cursor-pointer hover:text-foreground"
+                                className="px-4 py-3 text-left font-semibold text-muted-foreground dark:text-slate-300/85 cursor-pointer hover:text-foreground"
                                 onClick={() => handleSort('status')}
                             >
                                 <div className="flex items-center gap-1">
@@ -183,7 +183,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
                                 </div>
                             </th>
                             <th
-                                className="px-4 py-3 text-right font-semibold text-muted-foreground cursor-pointer hover:text-foreground"
+                                className="px-4 py-3 text-right font-semibold text-muted-foreground dark:text-slate-300/85 cursor-pointer hover:text-foreground"
                                 onClick={() => handleSort('amount')}
                             >
                                 <div className="flex items-center justify-end gap-1">
@@ -202,7 +202,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
                                 <tr key={booking.id} className="border-b border-border hover:bg-muted/30 transition-colors">
                                     <td className="px-4 py-3 text-foreground">
                                         <div className="flex items-center gap-2">
-                                            <Calendar className="h-4 w-4 text-muted-foreground" />
+                                            <Calendar className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                             <span>
                                                 {new Date(booking.scheduledAt).toLocaleDateString('en-US', {
                                                     month: 'short',
@@ -210,7 +210,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
                                                     year: 'numeric'
                                                 })}
                                             </span>
-                                            <span className="text-muted-foreground">
+                                            <span className="text-muted-foreground dark:text-slate-300/85">
                                                 {new Date(booking.scheduledAt).toLocaleTimeString('en-US', {
                                                     hour: '2-digit',
                                                     minute: '2-digit'
@@ -220,7 +220,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="flex items-center gap-2">
-                                            <User className="h-4 w-4 text-muted-foreground" />
+                                            <User className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                             <span className="text-foreground">
                                                 {booking.customer?.name || 'Guest'}
                                             </span>
@@ -246,7 +246,7 @@ export default function BookingsTable({ bookings }: BookingsTableProps) {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
+            <div className="flex items-center justify-between text-sm text-muted-foreground dark:text-slate-300/85">
                 <p>
                     Showing {filteredAndSortedBookings.length} of {bookings.length} bookings
                 </p>

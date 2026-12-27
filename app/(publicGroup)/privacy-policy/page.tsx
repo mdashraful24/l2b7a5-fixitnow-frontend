@@ -126,7 +126,7 @@ const PrivacyPolicyPage = () => {
                                 <Link
                                     key={index}
                                     href={`#${section.title.toLowerCase().replace(/\s+/g, '-')}`}
-                                    className="flex items-center gap-2 px-4 py-2 text-sm rounded-full bg-slate-200 hover:bg-blue-100 transition-colors text-black hover:text-blue-600"
+                                    className="flex items-center gap-2 px-4 py-2 text-sm rounded-full bg-slate-200 hover:bg-blue-100 transition-colors text-black hover:text-blue-600 dark:hover:text-blue-500"
                                 >
                                     <Icon className="h-4 w-4" />
                                     {section.title}
@@ -143,7 +143,7 @@ const PrivacyPolicyPage = () => {
                     {/* Introduction */}
                     <div className="bg-blue-50 dark:bg-muted rounded-2xl p-6 md:p-8 mb-10">
                         <div className="flex items-start gap-4">
-                            <Shield className="h-6 w-6 text-blue-600 shrink-0 mt-1" />
+                            <Shield className="h-6 w-6 text-blue-600 dark:text-blue-500 shrink-0 mt-1" />
                             <div>
                                 <h2 className="text-xl font-bold mb-2">Introduction</h2>
                                 <p className="text-foreground/80">
@@ -170,7 +170,7 @@ const PrivacyPolicyPage = () => {
                                         <CardHeader>
                                             <div className="flex items-center gap-3">
                                                 <div className="p-2 bg-blue-50 rounded-lg">
-                                                    <Icon className="h-6 w-6 text-blue-600" />
+                                                    <Icon className="h-6 w-6 text-blue-600 dark:text-blue-500" />
                                                 </div>
                                                 <CardTitle className="text-2xl">{section.title}</CardTitle>
                                             </div>
@@ -179,7 +179,7 @@ const PrivacyPolicyPage = () => {
                                             <ul className="space-y-3">
                                                 {section.content.map((item, itemIndex) => (
                                                     <li key={itemIndex} className="flex items-start gap-3">
-                                                        <CheckCircle className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+                                                        <CheckCircle className="h-5 w-5 text-blue-600 dark:text-blue-500 shrink-0 mt-0.5" />
                                                         <span className="text-[1rem] text-foreground/80">{item}</span>
                                                     </li>
                                                 ))}
@@ -194,7 +194,7 @@ const PrivacyPolicyPage = () => {
                     {/* Data Retention */}
                     <div className="mt-12 bg-slate-100 dark:bg-muted rounded-2xl p-6 md:p-8">
                         <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                            <AlertCircle className="h-5 w-5 text-blue-600" />
+                            <AlertCircle className="h-5 w-5 text-blue-600 dark:text-blue-500" />
                             Data Retention
                         </h3>
                         <p className="text-foreground/80">
@@ -230,7 +230,7 @@ const PrivacyPolicyPage = () => {
 
                     {/* Back to Top */}
                     {/* <div className="mt-8 text-center">
-                        <Link href="#" className="text-blue-600 hover:underline inline-flex items-center gap-2">
+                        <Link href="#" className="text-blue-600 dark:text-blue-500 hover:underline inline-flex items-center gap-2">
                             <ArrowRight className="h-4 w-4" />
                             Back to Top
                         </Link>

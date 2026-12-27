@@ -5,7 +5,7 @@ const features = [
         title: "Verified Professionals",
         description: "All our service providers undergo strict background checks and verification.",
         icon: ShieldCheck,
-        color: "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400"
+        color: "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-500"
     },
     {
         title: "On-Time Service",
@@ -43,7 +43,7 @@ const WhyChooseUsSection = () => {
                 {features.map((feature, index) => {
                     const Icon = feature.icon;
                     return (
-                        <div key={index} className="p-6 rounded-2xl bg-background border border-border hover:shadow-lg transition-all text-center group">
+                        <div key={index} className="p-6 rounded-2xl bg-background dark:bg-card border border-border hover:shadow-lg transition-all text-center group">
                             <div className={`inline-flex h-16 w-16 items-center justify-center rounded-full ${feature.color} mb-6 transition-transform group-hover:scale-110`}>
                                 <Icon className="h-8 w-8" />
                             </div>

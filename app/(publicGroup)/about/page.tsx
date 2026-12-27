@@ -199,7 +199,7 @@ export default function AboutUsPage() {
                             Why FixItNow
                         </p>
 
-                        <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
+                        <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground dark:text-slate-300/85">
                             One platform connecting customers with the
                             professionals they need.
                         </p>
@@ -259,7 +259,7 @@ export default function AboutUsPage() {
                             key={title}
                             className="bg-background p-6 transition-colors hover:bg-secondary/50"
                         >
-                            <div className="flex size-10 items-center justify-center rounded-xl bg-blue-100 p-1 text-blue-600">
+                            <div className="flex size-10 items-center justify-center rounded-xl bg-blue-100 p-1 text-blue-600 dark:text-blue-500">
                                 <Icon
                                     className="size-5"
                                     aria-hidden="true"
@@ -302,9 +302,9 @@ export default function AboutUsPage() {
                                     key={title}
                                     className="bg-background p-6 transition-colors hover:bg-secondary/50"
                                 >
-                                    <div className="flex size-10 items-center justify-center rounded-xl bg-blue-100 p-2 text-blue-600">
+                                    <div className="flex size-10 items-center justify-center rounded-xl bg-blue-100 p-2 text-blue-600 dark:text-blue-500">
                                         <Icon
-                                            className="size-6 text-blue-600"
+                                            className="size-6 text-blue-600 dark:text-blue-500"
                                             aria-hidden="true"
                                         />
                                     </div>
@@ -326,8 +326,8 @@ export default function AboutUsPage() {
             {/* For customers and technicians */}
             <section className="container mx-auto gap-10 px-4 py-12">
                 <div className="grid gap-8 lg:grid-cols-2">
-                    <div className="rounded-[2rem] border border-border bg-background p-8 sm:p-10">
-                        <div className="flex size-12 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                    <div className="rounded-[2rem] border border-border bg-background dark:bg-card p-8 sm:p-10">
+                        <div className="flex size-12 items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:text-blue-500">
                             <Users className="size-6" />
                         </div>
 
@@ -355,7 +355,7 @@ export default function AboutUsPage() {
                     </div>
 
                     <div className="rounded-[2rem] bg-primary p-8 text-primary-foreground sm:p-10">
-                        <div className="flex size-12 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                        <div className="flex size-12 items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:text-blue-500">
                             <Wrench className="size-6" />
                         </div>
 
@@ -411,7 +411,7 @@ export default function AboutUsPage() {
 
                         <Link
                             href="/services"
-                            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-blue-600 transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-blue-600 dark:text-blue-500 transition-all hover:-translate-y-0.5 hover:shadow-lg"
                         >
                             Get started
                             <ArrowRight

@@ -38,7 +38,7 @@ export default async function TechnicianDashboardPage() {
         return (
             <div className="rounded-xl border border-border bg-card p-8 shadow-sm">
                 <h1 className="text-2xl font-bold text-foreground">Technician profile missing</h1>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground dark:text-slate-300/85">
                     Your account is missing a technician profile. Please contact an admin or update your profile setup.
                 </p>
             </div>
@@ -54,7 +54,7 @@ export default async function TechnicianDashboardPage() {
         return (
             <div className="rounded-xl border border-border bg-card p-8 shadow-sm">
                 <h1 className="text-2xl font-bold text-foreground">Unable to load technician dashboard</h1>
-                <p className="mt-2 text-sm text-muted-foreground">{technicianResponse.message || "Please try again later."}</p>
+                <p className="mt-2 text-sm text-muted-foreground dark:text-slate-300/85">{technicianResponse.message || "Please try again later."}</p>
             </div>
         );
     }
@@ -99,7 +99,7 @@ export default async function TechnicianDashboardPage() {
                         </Link>
                         <Link
                             href="/dashboard/technician/availability"
-                            className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary"
+                            className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-muted-foreground dark:text-slate-300/85 hover:border-primary/40 hover:text-primary dark:hover:text-blue-500"
                         >
                             Manage Availability
                         </Link>
@@ -131,9 +131,9 @@ export default async function TechnicianDashboardPage() {
                 <div className="flex items-center justify-between gap-4 mb-4">
                     <div>
                         <h2 className="text-lg font-semibold text-foreground">Recent Bookings</h2>
-                        <p className="text-sm text-muted-foreground">Complete history of all your bookings</p>
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">Complete history of all your bookings</p>
                     </div>
-                    <Link href="/dashboard/technician/bookings" className="text-sm font-medium text-primary hover:underline">
+                    <Link href="/dashboard/technician/bookings" className="text-sm font-medium text-primary dark:text-blue-500 hover:underline">
                         View all
                     </Link>
                 </div>
@@ -246,7 +246,7 @@ function getWeeklyTrend(bookings: any[]) {
 //         return (
 //             <div className="rounded-xl border border-border bg-card p-8 shadow-sm">
 //                 <h1 className="text-2xl font-bold text-foreground">Technician profile missing</h1>
-//                 <p className="mt-2 text-sm text-muted-foreground">
+//                 <p className="mt-2 text-sm text-muted-foreground dark:text-slate-300/85">
 //                     Your account is missing a technician profile. Please contact an admin or update your profile setup.
 //                 </p>
 //             </div>
@@ -262,7 +262,7 @@ function getWeeklyTrend(bookings: any[]) {
 //         return (
 //             <div className="rounded-xl border border-border bg-card p-8 shadow-sm">
 //                 <h1 className="text-2xl font-bold text-foreground">Unable to load technician dashboard</h1>
-//                 <p className="mt-2 text-sm text-muted-foreground">{technicianResponse.message || "Please try again later."}</p>
+//                 <p className="mt-2 text-sm text-muted-foreground dark:text-slate-300/85">{technicianResponse.message || "Please try again later."}</p>
 //             </div>
 //         );
 //     }
@@ -293,7 +293,7 @@ function getWeeklyTrend(bookings: any[]) {
 //                 <div>
 //                     <p className="text-sm font-medium text-primary dark:text-blue-500">Technician dashboard</p>
 //                     <h1 className="mt-1 text-2xl font-bold text-foreground">Welcome back, {technician.user.name}</h1>
-//                     <p className="mt-1 text-sm text-muted-foreground">
+//                     <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">
 //                         Track bookings, manage availability, and keep your service profile updated.
 //                     </p>
 //                 </div>
@@ -301,7 +301,7 @@ function getWeeklyTrend(bookings: any[]) {
 //                     <Link href="/dashboard/technician/updated-profile" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
 //                         Edit Profile
 //                     </Link>
-//                     <Link href="/dashboard/technician/availability" className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary">
+//                     <Link href="/dashboard/technician/availability" className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-muted-foreground dark:text-slate-300/85 hover:border-primary/40 hover:text-primary dark:hover:text-blue-500">
 //                         Manage Availability
 //                     </Link>
 //                 </div>
@@ -324,9 +324,9 @@ function getWeeklyTrend(bookings: any[]) {
 //                     <div className="flex items-center justify-between gap-4">
 //                         <div>
 //                             <h2 className="text-lg font-semibold text-foreground">Recent bookings</h2>
-//                             <p className="text-sm text-muted-foreground">Latest booking requests and status updates.</p>
+//                             <p className="text-sm text-muted-foreground dark:text-slate-300/85">Latest booking requests and status updates.</p>
 //                         </div>
-//                         <Link href="/dashboard/technician/bookings" className="text-sm font-medium text-primary hover:underline">
+//                         <Link href="/dashboard/technician/bookings" className="text-sm font-medium text-primary dark:text-blue-500 hover:underline">
 //                             View all
 //                         </Link>
 //                     </div>
@@ -357,7 +357,7 @@ function getWeeklyTrend(bookings: any[]) {
 //                                                         {booking.status}
 //                                                     </span>
 //                                                 </div>
-//                                                 <p className="mt-1 text-sm text-muted-foreground">
+//                                                 <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">
 //                                                     {booking.customer?.name || "Customer"} • {new Date(booking.scheduledAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}
 //                                                 </p>
 //                                             </div>
@@ -373,11 +373,11 @@ function getWeeklyTrend(bookings: any[]) {
 //                 <div className="space-y-6">
 //                     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
 //                         <h2 className="text-lg font-semibold text-foreground">Profile snapshot</h2>
-//                         <p className="mt-1 text-sm text-muted-foreground">Current public profile information pulled from the backend.</p>
+//                         <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">Current public profile information pulled from the backend.</p>
 
-//                         <div className="mt-5 space-y-3 text-sm text-muted-foreground">
+//                         <div className="mt-5 space-y-3 text-sm text-muted-foreground dark:text-slate-300/85">
 //                             <div className="flex items-center gap-3">
-//                                 <UserRound className="h-4 w-4 text-primary" />
+//                                 <UserRound className="h-4 w-4 text-primary dark:text-blue-500" />
 //                                 <span className="text-foreground">{technician.user.name}</span>
 //                             </div>
 //                             <div className="flex items-center gap-3">
@@ -385,11 +385,11 @@ function getWeeklyTrend(bookings: any[]) {
 //                                 <span>{technician.rating} average rating from {technician.reviewStats.totalReviews} reviews</span>
 //                             </div>
 //                             <div className="flex items-center gap-3">
-//                                 <Clock3 className="h-4 w-4 text-primary" />
+//                                 <Clock3 className="h-4 w-4 text-primary dark:text-blue-500" />
 //                                 <span>{technician.availability.length} availability slots set</span>
 //                             </div>
 //                             <div className="flex items-center gap-3">
-//                                 <CalendarDays className="h-4 w-4 text-primary" />
+//                                 <CalendarDays className="h-4 w-4 text-primary dark:text-blue-500" />
 //                                 <span>{technician.services.length} services linked</span>
 //                             </div>
 //                         </div>
@@ -402,13 +402,13 @@ function getWeeklyTrend(bookings: any[]) {
 //                     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
 //                         <h2 className="text-lg font-semibold text-foreground">Quick links</h2>
 //                         <div className="mt-4 space-y-2">
-//                             <Link href="/dashboard/technician/bookings" className="block rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors">
+//                             <Link href="/dashboard/technician/bookings" className="block rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground dark:text-slate-300/85 hover:border-primary/40 hover:text-primary dark:hover:text-blue-500 transition-colors">
 //                                 Manage incoming bookings
 //                             </Link>
-//                             <Link href="/dashboard/technician/availability" className="block rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors">
+//                             <Link href="/dashboard/technician/availability" className="block rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground dark:text-slate-300/85 hover:border-primary/40 hover:text-primary dark:hover:text-blue-500 transition-colors">
 //                                 Set working hours
 //                             </Link>
-//                             <Link href="/services" className="block rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors">
+//                             <Link href="/services" className="block rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground dark:text-slate-300/85 hover:border-primary/40 hover:text-primary dark:hover:text-blue-500 transition-colors">
 //                                 Browse public services
 //                             </Link>
 //                         </div>

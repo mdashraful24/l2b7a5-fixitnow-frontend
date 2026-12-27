@@ -142,9 +142,9 @@ export default async function AdminDashboardPage() {
                 <div className="flex items-center justify-between gap-4 mb-4">
                     <div>
                         <h2 className="text-lg font-semibold text-foreground">Recent Bookings</h2>
-                        <p className="text-sm text-muted-foreground">Showing the 5 most recent bookings</p>
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">Showing the 5 most recent bookings</p>
                     </div>
-                    <Link href="/dashboard/admin/bookings" className="text-sm font-medium text-primary hover:underline">
+                    <Link href="/dashboard/admin/bookings" className="text-sm font-medium text-primary dark:text-blue-500 hover:underline">
                         View all bookings
                     </Link>
                 </div>
@@ -160,19 +160,19 @@ export default async function AdminDashboardPage() {
                     </CardHeader>
                     <CardContent className="space-y-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-sm text-muted-foreground">Total Users</span>
+                            <span className="text-sm text-muted-foreground dark:text-slate-300/85">Total Users</span>
                             <span className="font-bold text-foreground">{users.totalUsers}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                            <span className="text-sm text-muted-foreground">Customers</span>
+                            <span className="text-sm text-muted-foreground dark:text-slate-300/85">Customers</span>
                             <span className="font-bold text-foreground">{users.totalCustomers}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                            <span className="text-sm text-muted-foreground">Technicians</span>
+                            <span className="text-sm text-muted-foreground dark:text-slate-300/85">Technicians</span>
                             <span className="font-bold text-foreground">{users.totalTechnicians}</span>
                         </div>
                         <div className="flex items-center justify-between pt-2 border-t border-border">
-                            <span className="text-sm text-muted-foreground">Active / Banned</span>
+                            <span className="text-sm text-muted-foreground dark:text-slate-300/85">Active / Banned</span>
                             <span className="font-bold text-foreground">
                                 {users.activeUsers} / {users.bannedUsers}
                             </span>
@@ -204,13 +204,13 @@ export default async function AdminDashboardPage() {
                                     >
                                         <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 dark:hover:bg-muted/30 transition-colors">
                                             <div className="hidden md:block">
-                                                <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-sm">
+                                                <div className="h-9 w-9 rounded-full bg-primary/10 dark:bg-primary/95 flex items-center justify-center text-primary dark:text-primary-foreground font-semibold text-sm">
                                                     {user.name?.charAt(0) || 'U'}
                                                 </div>
                                             </div>
                                             <div className="flex-1 min-w-0 space-y-1">
                                                 <p className="text-sm font-medium text-foreground truncate">{user.name}</p>
-                                                <p className="text-xs md:text-sm text-muted-foreground dark:text-gray-300 truncate line-clamp-1">{user.email}</p>
+                                                <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-300/85 truncate line-clamp-1">{user.email}</p>
                                             </div>
                                             <Badge
                                                 variant={user.status === 'ACTIVE' ? 'default' : 'destructive'}
@@ -352,7 +352,7 @@ async function getServicePopularity() {
 //             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 //                 <div className="space-y-2">
 //                     <h1 className="text-3xl font-bold tracking-tight text-foreground">Dashboard Overview</h1>
-//                     <p className="text-sm md:text-base text-muted-foreground">
+//                     <p className="text-sm md:text-base text-muted-foreground dark:text-slate-300/85">
 //                         Welcome back! Here&apos;s what&apos;s happening with your platform today.
 //                     </p>
 //                 </div>
@@ -486,7 +486,7 @@ async function getServicePopularity() {
 //                         <CardContent className="px-3">
 //                             <div className="space-y-4">
 //                                 {recentBookings.length === 0 ? (
-//                                     <p className="text-center text-muted-foreground py-8">No bookings yet</p>
+//                                     <p className="text-center text-muted-foreground dark:text-slate-300/85 py-8">No bookings yet</p>
 //                                 ) : (
 //                                     recentBookings.map((booking: any) => (
 //                                         <Link
@@ -506,7 +506,7 @@ async function getServicePopularity() {
 //                                                             {booking.status}
 //                                                         </Badge>
 //                                                     </div>
-//                                                     <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
+//                                                     <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground dark:text-slate-300/85">
 //                                                         <span>{booking.customer?.name || 'Unknown'}</span>
 //                                                         <span>•</span>
 //                                                         <span>{new Date(booking.scheduledAt).toLocaleDateString()}</span>
@@ -514,7 +514,7 @@ async function getServicePopularity() {
 //                                                         <span className="font-semibold text-foreground">${booking.totalAmount}</span>
 //                                                     </div>
 //                                                 </div>
-//                                                 <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+//                                                 <ArrowUpRight className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
 //                                             </div>
 //                                         </Link>
 //                                     ))
@@ -533,19 +533,19 @@ async function getServicePopularity() {
 //                         </CardHeader>
 //                         <CardContent className="space-y-3">
 //                             <div className="flex items-center justify-between">
-//                                 <span className="text-sm text-muted-foreground">Total Users</span>
+//                                 <span className="text-sm text-muted-foreground dark:text-slate-300/85">Total Users</span>
 //                                 <span className="font-bold text-foreground">{users.totalUsers}</span>
 //                             </div>
 //                             <div className="flex items-center justify-between">
-//                                 <span className="text-sm text-muted-foreground">Customers</span>
+//                                 <span className="text-sm text-muted-foreground dark:text-slate-300/85">Customers</span>
 //                                 <span className="font-bold text-foreground">{users.totalCustomers}</span>
 //                             </div>
 //                             <div className="flex items-center justify-between">
-//                                 <span className="text-sm text-muted-foreground">Technicians</span>
+//                                 <span className="text-sm text-muted-foreground dark:text-slate-300/85">Technicians</span>
 //                                 <span className="font-bold text-foreground">{users.totalTechnicians}</span>
 //                             </div>
 //                             <div className="flex items-center justify-between pt-2 border-t border-border">
-//                                 <span className="text-sm text-muted-foreground">Active / Banned</span>
+//                                 <span className="text-sm text-muted-foreground dark:text-slate-300/85">Active / Banned</span>
 //                                 <span className="font-bold text-foreground">
 //                                     {users.activeUsers} / {users.bannedUsers}
 //                                 </span>
@@ -567,7 +567,7 @@ async function getServicePopularity() {
 //                         <CardContent className="px-4">
 //                             <div className="space-y-3">
 //                                 {recentUsers.length === 0 ? (
-//                                     <p className="text-center text-muted-foreground py-4 text-sm">No users yet</p>
+//                                     <p className="text-center text-muted-foreground dark:text-slate-300/85 py-4 text-sm">No users yet</p>
 //                                 ) : (
 //                                     recentUsers.map((user: any) => (
 //                                         <Link
@@ -577,13 +577,13 @@ async function getServicePopularity() {
 //                                         >
 //                                             <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 dark:hover:bg-muted/30 transition-colors">
 //                                                 <div className="hidden md:block">
-//                                                     <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-sm">
+//                                                     <div className="h-9 w-9 rounded-full bg-primary/10 dark:bg-primary/95 flex items-center justify-center text-primary dark:text-primary-foreground font-semibold text-sm">
 //                                                         {user.name?.charAt(0) || 'U'}
 //                                                     </div>
 //                                                 </div>
 //                                                 <div className="flex-1 min-w-0 space-y-1">
 //                                                     <p className="text-sm font-medium text-foreground truncate">{user.name}</p>
-//                                                     <p className="text-xs md:text-sm text-muted-foreground dark:text-gray-300 truncate line-clamp-1">{user.email}</p>
+//                                                     <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-300/85 truncate line-clamp-1">{user.email}</p>
 //                                                 </div>
 //                                                 <Badge
 //                                                     variant={user.status === 'ACTIVE' ? 'default' : 'destructive'}

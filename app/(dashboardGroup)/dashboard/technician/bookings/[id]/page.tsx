@@ -50,7 +50,7 @@ export default async function TechnicianBookingDetailsPage({
                 <div>
                     <p className="text-sm font-medium text-primary dark:text-blue-500">Booking details</p>
                     <h1 className="mt-1 text-2xl font-bold text-foreground">{booking.service?.title}</h1>
-                    <p className="mt-1 text-sm text-muted-foreground">Full job information and technician actions.</p>
+                    <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">Full job information and technician actions.</p>
                 </div>
                 <span className={`inline-flex rounded-full border px-3 py-1.5 text-sm font-medium ${statusBadges[booking.status] || "bg-muted text-muted-foreground border-border"}`}>
                     {booking.status}
@@ -84,13 +84,13 @@ export default async function TechnicianBookingDetailsPage({
                     {/* Location and notes */}
                     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                         <h2 className="text-lg font-semibold text-foreground">Location and notes</h2>
-                        <div className="mt-4 space-y-4 text-sm text-muted-foreground">
+                        <div className="mt-4 space-y-4 text-sm text-muted-foreground dark:text-slate-300/85">
                             <div className="flex items-start gap-3">
-                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary dark:text-blue-500" />
                                 <span className="text-foreground">{booking.address}</span>
                             </div>
                             <div className="flex items-start gap-3">
-                                <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                                <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary dark:text-blue-500" />
                                 <span className="text-foreground">{booking.notes || "No notes provided by the customer."}</span>
                             </div>
                         </div>
@@ -121,14 +121,14 @@ export default async function TechnicianBookingDetailsPage({
                                 {booking.review?.comment && (
                                     <div className="rounded-lg bg-muted/30 dark:bg-muted/20 p-4">
                                         <div className="flex items-start gap-2">
-                                            <MessageCircle className="h-4 w-4 text-muted-foreground mt-0.5" />
+                                            <MessageCircle className="h-4 w-4 text-muted-foreground dark:text-slate-300/85 mt-0.5" />
                                             <p className="text-sm text-foreground italic">
                                                 {booking.review.comment}
                                             </p>
                                         </div>
                                     </div>
                                 )}
-                                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-slate-300/85">
                                     <span>
                                         Reviewed on {new Date(booking.review?.createdAt || "").toLocaleDateString("en-US", {
                                             year: "numeric",
@@ -157,15 +157,15 @@ export default async function TechnicianBookingDetailsPage({
                     {isCompleted && !hasReview && (
                         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                             <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                                <ThumbsUp className="h-5 w-5 text-muted-foreground" />
+                                <ThumbsUp className="h-5 w-5 text-muted-foreground dark:text-slate-300/85" />
                                 Customer Review
                             </h2>
                             <div className="mt-4">
                                 <div className="rounded-lg bg-muted/30 dark:bg-muted/20 p-4 text-center">
-                                    <p className="text-sm text-muted-foreground">
+                                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                                         No review yet from the customer.
                                     </p>
-                                    <p className="text-xs text-muted-foreground mt-1">
+                                    <p className="text-xs text-muted-foreground dark:text-slate-300/85 mt-1">
                                         Reviews are automatically posted when customers complete their feedback.
                                     </p>
                                 </div>
@@ -179,23 +179,23 @@ export default async function TechnicianBookingDetailsPage({
                     {/* Customer information */}
                     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                         <h2 className="text-lg font-semibold text-foreground">Customer information</h2>
-                        <div className="mt-4 space-y-3 text-sm text-muted-foreground">
+                        <div className="mt-4 space-y-3 text-sm text-muted-foreground dark:text-slate-300/85">
                             <div className="flex items-center gap-3">
-                                <User2 className="h-4 w-4 text-primary" />
+                                <User2 className="h-4 w-4 text-primary dark:text-blue-500" />
                                 <span className="text-foreground">{booking.customer?.name}</span>
                             </div>
                             <div className="flex items-center gap-3">
-                                <Mail className="h-4 w-4 text-primary" />
+                                <Mail className="h-4 w-4 text-primary dark:text-blue-500" />
                                 <span className="text-foreground">{booking.customer?.email}</span>
                             </div>
                             {booking.customer?.phone && (
                                 <div className="flex items-center gap-3">
-                                    <Phone className="h-4 w-4 text-primary" />
+                                    <Phone className="h-4 w-4 text-primary dark:text-blue-500" />
                                     <span className="text-foreground">{booking.customer.phone}</span>
                                 </div>
                             )}
                             <div className="flex items-center gap-3">
-                                <CalendarDays className="h-4 w-4 text-primary" />
+                                <CalendarDays className="h-4 w-4 text-primary dark:text-blue-500" />
                                 <span className="text-foreground">Requested on {new Date(booking.createdAt).toLocaleDateString("en-US", {
                                     year: "numeric",
                                     month: "long",
@@ -208,7 +208,7 @@ export default async function TechnicianBookingDetailsPage({
                     {/* Actions */}
                     <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                         <h2 className="text-lg font-semibold text-foreground">Actions</h2>
-                        <p className="mt-1 text-sm text-muted-foreground">Progress the booking through your workflow when appropriate.</p>
+                        <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">Progress the booking through your workflow when appropriate.</p>
                         <div className="mt-4">
                             <TechnicianBookingActions bookingId={booking.id} currentStatus={booking.status} />
                         </div>
@@ -222,7 +222,7 @@ export default async function TechnicianBookingDetailsPage({
 function Info({ label, value }: { label: string; value: string }) {
     return (
         <div className="rounded-xl border border-border bg-muted/30 dark:bg-muted/20 p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground dark:text-slate-300/85">{label}</p>
             <p className="mt-2 text-sm font-semibold text-foreground">{value}</p>
         </div>
     );
@@ -267,7 +267,7 @@ function Info({ label, value }: { label: string; value: string }) {
 //         <div className="space-y-6">
 //             <div className="flex flex-col gap-4 rounded-2xl border bg-white p-6 shadow-sm lg:flex-row lg:items-center lg:justify-between">
 //                 <div>
-//                     <p className="text-sm font-medium text-primary">Booking details</p>
+//                     <p className="text-sm font-medium text-primary dark:text-blue-500">Booking details</p>
 //                     <h1 className="mt-1 text-2xl font-bold text-gray-900">{booking.service?.title}</h1>
 //                     <p className="mt-1 text-sm text-gray-500">Full job information and technician actions.</p>
 //                 </div>
@@ -302,11 +302,11 @@ function Info({ label, value }: { label: string; value: string }) {
 //                         <h2 className="text-lg font-semibold text-gray-900">Location and notes</h2>
 //                         <div className="mt-4 space-y-4 text-sm text-gray-600">
 //                             <div className="flex items-start gap-3">
-//                                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+//                                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary dark:text-blue-500" />
 //                                 <span>{booking.address}</span>
 //                             </div>
 //                             <div className="flex items-start gap-3">
-//                                 <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+//                                 <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary dark:text-blue-500" />
 //                                 <span>{booking.notes || "No notes provided by the customer."}</span>
 //                             </div>
 //                         </div>
@@ -318,21 +318,21 @@ function Info({ label, value }: { label: string; value: string }) {
 //                         <h2 className="text-lg font-semibold text-gray-900">Customer information</h2>
 //                         <div className="mt-4 space-y-3 text-sm text-gray-600">
 //                             <div className="flex items-center gap-3">
-//                                 <User2 className="h-4 w-4 text-primary" />
+//                                 <User2 className="h-4 w-4 text-primary dark:text-blue-500" />
 //                                 <span>{booking.customer?.name}</span>
 //                             </div>
 //                             <div className="flex items-center gap-3">
-//                                 <Mail className="h-4 w-4 text-primary" />
+//                                 <Mail className="h-4 w-4 text-primary dark:text-blue-500" />
 //                                 <span>{booking.customer?.email}</span>
 //                             </div>
 //                             {booking.customer?.phone && (
 //                                 <div className="flex items-center gap-3">
-//                                     <Phone className="h-4 w-4 text-primary" />
+//                                     <Phone className="h-4 w-4 text-primary dark:text-blue-500" />
 //                                     <span>{booking.customer.phone}</span>
 //                                 </div>
 //                             )}
 //                             <div className="flex items-center gap-3">
-//                                 <CalendarDays className="h-4 w-4 text-primary" />
+//                                 <CalendarDays className="h-4 w-4 text-primary dark:text-blue-500" />
 //                                 <span>Requested on {new Date(booking.createdAt).toLocaleDateString("en-US", {
 //                                     year: "numeric",
 //                                     month: "long",

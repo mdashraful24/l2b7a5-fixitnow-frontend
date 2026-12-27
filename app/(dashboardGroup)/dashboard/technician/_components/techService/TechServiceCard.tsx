@@ -39,11 +39,11 @@ export function TechServicePostCard({
                                 </div>
                             ) : (
                                 <div className="h-8 w-8 rounded-lg bg-linear-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                                    <Zap className="h-4 w-4 text-primary" />
+                                    <Zap className="h-4 w-4 text-primary dark:text-blue-500" />
                                 </div>
                             )}
 
-                            <Badge className="bg-primary/10 dark:bg-primary/30 text-primary dark:text-blue-500 hover:bg-primary/20 border-0 text-sm font-semibold uppercase tracking-wider">
+                            <Badge className="bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground hover:bg-primary/20 border-0 text-sm font-semibold uppercase tracking-wider">
                                 {service.category.name}
                             </Badge>
                         </div>
@@ -91,7 +91,7 @@ export function TechServicePostCard({
             <CardContent className="relative flex flex-1 flex-col space-y-5">
                 {/* Description takes available space */}
                 <div className="relative flex-1 pl-4 border-l-2 border-primary/70 group-hover:border-primary dark:group-hover:border-blue-500 transition-colors">
-                    <p className="line-clamp-3 text-md leading-relaxed text-muted-foreground">
+                    <p className="line-clamp-3 text-md leading-relaxed text-muted-foreground dark:text-slate-300/85">
                         {service.description}
                     </p>
                 </div>
@@ -161,7 +161,7 @@ export function TechServicePostCard({
                             : "Currently Unavailable"}
                     </span>
                 </div>
-                <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+                <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-widest text-muted-foreground dark:text-slate-300/85">
                     <span>Service ID</span>
 
                     <span className="font-mono bg-muted/30 dark:bg-muted/20 px-2 py-0.5 rounded">

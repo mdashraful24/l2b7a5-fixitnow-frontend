@@ -87,7 +87,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                         value={formState.password ?? ""}
                         onChange={(event) => handleChange("password", event.target.value)}
                         placeholder="Leave blank to keep current password"
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                 </Field>
 
@@ -97,7 +97,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                         value={confirmPassword}
                         onChange={(event) => setConfirmPassword(event.target.value)}
                         placeholder="Re-enter new password"
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                 </Field>
                 */}
@@ -106,7 +106,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                     <input
                         value={formState.phone ?? ""}
                         onChange={(event) => handleChange("phone", event.target.value)}
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                 </Field>
 
@@ -114,7 +114,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                     <input
                         value={formState.location ?? ""}
                         onChange={(event) => handleChange("location", event.target.value)}
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                 </Field>
 
@@ -122,7 +122,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                     <input
                         value={formState.address ?? ""}
                         onChange={(event) => handleChange("address", event.target.value)}
-                        className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                 </Field>
             </div>
@@ -132,7 +132,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                     value={formState.bio ?? ""}
                     onChange={(event) => handleChange("bio", event.target.value)}
                     rows={4}
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
             </Field>
 
@@ -141,7 +141,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                     value={formState.description ?? ""}
                     onChange={(event) => handleChange("description", event.target.value)}
                     rows={4}
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
             </Field>
 
@@ -157,7 +157,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                                 .filter(Boolean),
                         }))
                     }
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg border border-input bg-background dark:bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
             </Field>
 
@@ -168,7 +168,7 @@ export function TechnicianProfileForm({ initialValues }: TechnicianProfileFormPr
                         setFormState(initialValues);
                         setConfirmPassword("");
                     }}
-                    className="rounded-lg border border-input bg-background px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted/50 transition cursor-pointer"
+                    className="rounded-lg border border-input bg-background dark:bg-card px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted/50 transition cursor-pointer"
                 >
                     Reset
                 </button>
@@ -199,7 +199,7 @@ function Field({
         <label className="block space-y-2">
             <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-medium text-foreground">{label}</span>
-                {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+                {hint && <span className="text-xs text-muted-foreground dark:text-slate-300/85">{hint}</span>}
             </div>
             {children}
             {error && <p className="text-xs text-destructive">{error}</p>}

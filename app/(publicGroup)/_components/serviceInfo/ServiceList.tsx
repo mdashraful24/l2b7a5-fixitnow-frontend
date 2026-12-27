@@ -55,11 +55,11 @@ export async function ServiceList({
     if (!services.length) {
         return (
             <section className="rounded-2xl border border-dashed border-border/80 bg-card/50 px-6 py-16 text-center">
-                <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground">
                     <SearchX className="size-7" />
                 </div>
                 <h2 className="mt-4 text-lg font-semibold text-foreground">No services found</h2>
-                <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+                <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground dark:text-slate-300/85">
                     Try a different search term or adjust your filters to see more results.
                 </p>
                 <Link
@@ -76,7 +76,7 @@ export async function ServiceList({
         <div className="space-y-6">
             {showHeading && (
                 <div className="lg:hidden flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                         Showing <span className="font-semibold text-foreground">{services.length}</span> of{" "}
                         <span className="font-semibold text-foreground">{total}</span> services
                     </p>

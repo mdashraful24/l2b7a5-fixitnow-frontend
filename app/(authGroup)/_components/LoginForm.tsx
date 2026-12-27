@@ -260,7 +260,7 @@ const LoginForm = () => {
                                 disabled={isGoogleLogin || isLoggingIn || (isQuickLogin && activeQuickRole !== role)}
                                 className={`w-full flex items-center gap-2 shadow-lg hover:shadow-xl transition-all duration-300 transform ${isActive
                                     ? "bg-primary hover:bg-primary/90 text-white border-0"
-                                    : "bg-background border border-primary text-primary dark:text-blue-300 hover:bg-primary hover:text-white dark:hover:text-white"
+                                    : "bg-background border border-primary text-primary dark:text-white hover:bg-primary hover:text-white dark:hover:bg-primary/40"
                                     }`}
                             >
                                 {isThisRoleLoading ? (
@@ -318,7 +318,7 @@ const LoginForm = () => {
                                     variant={googleRole === role ? "default" : "outline"}
                                     className={`transition-all duration-300 ${googleRole === role
                                         ? "bg-primary hover:bg-primary/90 text-white shadow-md"
-                                        : "hover:border-primary hover:text-primary dark:hover:text-blue-300 hover:bg-primary/10 dark:hover:bg-primary/20"
+                                        : "hover:border-primary hover:bg-primary/10 dark:hover:bg-primary/20 dark:hover:border-primary"
                                         }`}
                                     disabled={isGoogleLogin || isQuickLogin || isLoggingIn}
                                     onClick={() => setGoogleRole(role as GoogleRole)}
@@ -443,7 +443,7 @@ const LoginForm = () => {
                                 {/* Email */}
                                 <div className="relative">
                                     <Mail className={`absolute left-3 top-1/2 -translate-y-1/2 size-4 transition-colors duration-300 ${focusedField === "email"
-                                        ? "text-primary"
+                                        ? "text-primary dark:text-blue-500"
                                         : "text-foreground/40"
                                         }`} />
                                     <Input
@@ -464,7 +464,7 @@ const LoginForm = () => {
                                 {/* Password */}
                                 <div className="relative">
                                     <Lock className={`absolute left-3 top-1/2 -translate-y-1/2 size-4 transition-colors duration-300 ${focusedField === "password"
-                                        ? "text-primary"
+                                        ? "text-primary dark:text-blue-500"
                                         : "text-foreground/40"
                                         }`} />
                                     <Input
@@ -508,7 +508,7 @@ const LoginForm = () => {
                                         <span>Remember me</span>
                                     </label>
                                     {rememberMe && (
-                                        <span className="text-xs text-muted-foreground">Saved on this device</span>
+                                        <span className="text-xs text-muted-foreground dark:text-slate-300/85">Saved on this device</span>
                                     )}
                                 </div>
 

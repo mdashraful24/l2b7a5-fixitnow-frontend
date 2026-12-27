@@ -228,7 +228,7 @@ export function EditBookingModal({ booking }: EditBookingModalProps) {
                             <div className="mt-3">
                                 {loadingSlots ? (
                                     <div className="flex items-center justify-center py-8">
-                                        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                                        <Loader2 className="h-6 w-6 animate-spin text-primary dark:text-blue-500" />
                                     </div>
                                 ) : !hasAvailableSlots ? (
                                     <div className="rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 p-3 text-center">
@@ -243,7 +243,7 @@ export function EditBookingModal({ booking }: EditBookingModalProps) {
                                     </div>
                                 ) : (
                                     <div>
-                                        <p className="mb-2 text-xs text-muted-foreground">
+                                        <p className="mb-2 text-xs text-muted-foreground dark:text-slate-300/85">
                                             Select a time slot for your booking
                                             {booking.availableSlot && !slotChanged && (
                                                 <span className="ml-1 text-amber-600 dark:text-amber-400">
@@ -276,11 +276,11 @@ export function EditBookingModal({ booking }: EditBookingModalProps) {
                                                         <span className="font-semibold text-foreground">
                                                             {formatDate(slot.startAt)}
                                                         </span>
-                                                        <span className="mt-1 text-sm text-muted-foreground">
+                                                        <span className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">
                                                             {formatTime(slot.startAt)} – {formatTime(slot.endAt)}
                                                         </span>
                                                         {isSelected && (
-                                                            <CheckCircle className="mt-2 h-4 w-4 text-primary" />
+                                                            <CheckCircle className="mt-2 h-4 w-4 text-primary dark:text-blue-500" />
                                                         )}
                                                         {isPast && (
                                                             <span className="mt-1 text-xs text-red-500 dark:text-red-400">Unavailable</span>
@@ -327,7 +327,7 @@ export function EditBookingModal({ booking }: EditBookingModalProps) {
                         {/* Notes - Always editable */}
                         <div className="space-y-2">
                             <Label htmlFor="notes" className="text-foreground">
-                                Notes <span className="text-muted-foreground text-xs">(optional)</span>
+                                Notes <span className="text-muted-foreground dark:text-slate-300/85 text-xs">(optional)</span>
                             </Label>
                             <Textarea
                                 id="notes"

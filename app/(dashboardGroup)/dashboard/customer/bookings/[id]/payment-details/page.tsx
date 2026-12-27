@@ -31,18 +31,18 @@ export default async function PaymentDetailsPage({
             <div className="space-y-4">
                 <Link
                     href={`/dashboard/customer/bookings/${id}/pay`}
-                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground dark:text-slate-300/85 hover:text-primary dark:hover:text-blue-500"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to Booking
                 </Link>
 
                 <div className="rounded-xl border bg-card p-8 text-center">
-                    <CreditCard className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
+                    <CreditCard className="mx-auto mb-4 h-12 w-12 text-muted-foreground dark:text-slate-300/85" />
                     <h2 className="text-xl font-semibold">
                         No Payment Found
                     </h2>
-                    <p className="mt-2 text-muted-foreground">
+                    <p className="mt-2 text-muted-foreground dark:text-slate-300/85">
                         This booking does not have any payment information yet.
                     </p>
                 </div>
@@ -56,7 +56,7 @@ export default async function PaymentDetailsPage({
                 <div>
                     <Link
                         href={`/dashboard/customer/bookings/${id}/pay`}
-                        className="mb-2 inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-primary"
+                        className="mb-2 inline-flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300/85 hover:text-primary dark:hover:text-blue-500"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         Back to Booking
@@ -84,7 +84,7 @@ export default async function PaymentDetailsPage({
 
                     <div className="space-y-4">
                         <div className="space-y-1.5">
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                 Amount
                             </p>
                             <p className="text-3xl font-bold text-primary dark:text-blue-500">
@@ -92,7 +92,7 @@ export default async function PaymentDetailsPage({
                             </p>
                         </div>
                         <div className="space-y-1.5">
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                 Status
                             </p>
                             <span className={`font-medium ${payment.status === "COMPLETED" ? "text-green-600" :
@@ -103,7 +103,7 @@ export default async function PaymentDetailsPage({
                             </span>
                         </div>
                         <div className="space-y-1.5">
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                 Provider
                             </p>
                             <p className="font-medium">
@@ -111,7 +111,7 @@ export default async function PaymentDetailsPage({
                             </p>
                         </div>
                         <div className="space-y-1.5">
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                 Currency
                             </p>
                             <p className="font-medium uppercase">
@@ -129,7 +129,7 @@ export default async function PaymentDetailsPage({
                     </h2>
                     <div className="space-y-4 text-sm">
                         <div className="space-y-2">
-                            <p className="text-gray-600 dark:text-gray-400">
+                            <p className="text-gray-600 dark:text-slate-300/85">
                                 Transaction ID
                             </p>
                             <p className="font-mono break-all">
@@ -137,7 +137,7 @@ export default async function PaymentDetailsPage({
                             </p>
                         </div>
                         {/* <div>
-                            <p className="text-muted-foreground">
+                            <p className="text-muted-foreground dark:text-slate-300/85">
                                 Payment Intent ID
                             </p>
                             <p className="font-mono break-all">
@@ -145,7 +145,7 @@ export default async function PaymentDetailsPage({
                             </p>
                         </div> */}
                         <div className="space-y-2">
-                            <p className="text-gray-600 dark:text-gray-400">
+                            <p className="text-gray-600 dark:text-slate-300/85">
                                 Session ID
                             </p>
                             <p className="font-mono break-all">
@@ -163,7 +163,7 @@ export default async function PaymentDetailsPage({
                     </h2>
                     <div className="grid gap-4 md:grid-cols-3">
                         <div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                 Paid At
                             </p>
                             <p>
@@ -175,7 +175,7 @@ export default async function PaymentDetailsPage({
                             </p>
                         </div>
                         <div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                 Created At
                             </p>
                             <p>
@@ -185,7 +185,7 @@ export default async function PaymentDetailsPage({
                             </p>
                         </div>
                         <div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-sm text-gray-600 dark:text-slate-300/85">
                                 Updated At
                             </p>
                             <p>
@@ -205,7 +205,7 @@ export default async function PaymentDetailsPage({
                     </h2>
                     <div className="space-y-3 text-sm">
                         <div>
-                            <p className="text-gray-600 dark:text-gray-400">
+                            <p className="text-gray-600 dark:text-slate-300/85">
                                 Booking ID
                             </p>
                             <p className="font-mono break-all">
@@ -213,7 +213,7 @@ export default async function PaymentDetailsPage({
                             </p>
                         </div>
                         <div>
-                            <p className="text-gray-600 dark:text-gray-400">
+                            <p className="text-gray-600 dark:text-slate-300/85">
                                 Payment ID
                             </p>
                             <p className="font-mono break-all">

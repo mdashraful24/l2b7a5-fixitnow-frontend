@@ -87,7 +87,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 {mode === "edit" ? (
-                    <button className="flex items-center gap-1 rounded-lg border border-blue-400 dark:border-blue-600 bg-blue-50 dark:bg-blue-950/30 px-3 py-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 transition hover:bg-blue-100 dark:hover:bg-blue-950/50 cursor-pointer">
+                    <button className="flex items-center gap-1 rounded-lg border border-blue-400 dark:border-blue-600 bg-blue-50 dark:bg-blue-950/30 px-3 py-1.5 text-sm font-semibold text-blue-700 dark:text-blue-500 transition hover:bg-blue-100 dark:hover:bg-blue-950/50 cursor-pointer">
                         <PencilIcon className="h-4 w-4" />
                         Edit Review
                     </button>
@@ -103,7 +103,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
                     <DialogTitle className="text-foreground">
                         {mode === "edit" ? "Edit Your Review" : "Leave a Review"}
                     </DialogTitle>
-                    <DialogDescription className="text-muted-foreground">
+                    <DialogDescription className="text-muted-foreground dark:text-slate-300/85">
                         {mode === "edit"
                             ? "Update your rating and feedback for this service."
                             : `How was your experience with ${booking.technician?.user?.name || "the technician"}?`}
@@ -141,7 +141,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
                                 );
                             })}
                         </div>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                             {rating > 0 ? `${rating} out of 5 stars` : "Select a rating"}
                         </p>
                         {state?.fieldErrors?.rating && (
@@ -152,7 +152,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
                     {/* Comment */}
                     <div className="space-y-2">
                         <Label htmlFor="comment" className="text-foreground">
-                            Comment <span className="text-muted-foreground text-xs">(optional)</span>
+                            Comment <span className="text-muted-foreground dark:text-slate-300/85 text-xs">(optional)</span>
                         </Label>
                         <Textarea
                             id="comment"
@@ -167,7 +167,7 @@ export function ReviewFormDialog({ mode, booking, review, onSuccess }: ReviewFor
                         {state?.fieldErrors?.comment && (
                             <p className="text-sm text-destructive">{state.fieldErrors.comment}</p>
                         )}
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-muted-foreground dark:text-slate-300/85">
                             {comment.length}/500 characters
                         </p>
                     </div>

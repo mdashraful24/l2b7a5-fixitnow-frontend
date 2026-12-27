@@ -32,7 +32,7 @@ const UserDetailPage = async ({ params }: UserDetailPageProps) => {
             <div className="mx-auto">
                 <Link
                     href="/dashboard/admin/users"
-                    className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                    className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground dark:text-slate-300/85 hover:text-primary dark:hover:text-blue-500 transition-colors"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to Users
@@ -40,7 +40,7 @@ const UserDetailPage = async ({ params }: UserDetailPageProps) => {
 
                 <div className="mb-8">
                     <h1 className="text-3xl font-bold text-foreground">User Details</h1>
-                    <p className="mt-1 text-muted-foreground">View and manage user details and activity.</p>
+                    <p className="mt-1 text-muted-foreground dark:text-slate-300/85">View and manage user details and activity.</p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

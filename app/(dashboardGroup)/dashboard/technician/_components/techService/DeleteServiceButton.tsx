@@ -49,7 +49,7 @@ export function DeleteServiceButton({ serviceId }: { serviceId: string }) {
                         Delete this service?
                     </AlertDialogTitle>
 
-                    <AlertDialogDescription className="text-muted-foreground">
+                    <AlertDialogDescription className="text-muted-foreground dark:text-slate-300/85">
                         This action cannot be undone. This will permanently
                         remove this service from your account.
                     </AlertDialogDescription>

@@ -42,7 +42,7 @@ const CategoriesCard: React.FC<CategoriesCardProps> = ({ category }) => {
 
   return (
     <div
-      className="group relative bg-white dark:bg-gray-900 rounded-2xl shadow-md hover:shadow-lg transition-all duration-500 overflow-hidden border border-gray-200/50 dark:border-gray-700/50 h-full transform hover:-translate-y-1"
+      className="group relative bg-white dark:bg-card rounded-2xl shadow-md hover:shadow-lg transition-all duration-500 overflow-hidden border border-gray-200/50 dark:border-border h-full transform hover:-translate-y-1"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

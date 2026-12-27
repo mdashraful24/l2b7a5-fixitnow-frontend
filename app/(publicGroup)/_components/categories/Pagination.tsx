@@ -41,7 +41,7 @@ const Pagination: React.FC<PaginationProps> = ({
             aria-label="Pagination"
             className="flex flex-col items-center justify-between gap-4 pt-6 sm:flex-row"
         >
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                 Showing <span className="font-semibold text-foreground">{firstItem}</span> to{" "}
                 <span className="font-semibold text-foreground">{lastItem}</span> of{" "}
                 <span className="font-semibold text-foreground">{totalItems}</span> {itemLabel}

@@ -2,7 +2,7 @@ export default function BookingSkeleton() {
     return (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden flex flex-col">
+                <div key={i} className="bg-white dark:bg-card rounded-xl border border-zinc-200 dark:border-border overflow-hidden flex flex-col">
                     <div className="h-1 w-full bg-zinc-200 dark:bg-zinc-700 animate-pulse" />
                     <div className="p-4 flex flex-col flex-1">
                         <div className="space-y-3 flex-1">

@@ -62,7 +62,7 @@ export function BookingStatsCards({ stats }: { stats: BookingStats }) {
                 >
                     <div className="p-4">
                         <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                            <span className="text-sm font-medium text-zinc-500 dark:text-slate-300/85">
                                 {item.title}
                             </span>
                             <div className={`p-2 rounded-lg ${item.bgColor}`}>

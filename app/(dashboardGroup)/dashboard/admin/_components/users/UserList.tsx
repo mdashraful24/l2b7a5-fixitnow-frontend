@@ -115,21 +115,21 @@ export async function UserList({
                     <TableBody>
                         {result.data.map((user: IAdminUsers, index: number) => (
                             <TableRow key={user.id} className="hover:bg-muted/50 transition-colors">
-                                <TableCell className="text-center font-medium text-muted-foreground">
+                                <TableCell className="text-center font-medium text-muted-foreground dark:text-slate-300/85">
                                     {index + 1}
                                 </TableCell>
                                 <TableCell>
                                     <div className="flex items-center gap-3">
-                                        <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-sm shrink-0">
+                                        <div className="h-9 w-9 rounded-full bg-primary/10 dark:bg-primary/95 flex items-center justify-center text-primary dark:text-primary-foreground font-semibold text-sm shrink-0">
                                             {user.name?.charAt(0) || 'U'}
                                         </div>
                                         <div>
                                             <p className="font-medium">{user.name}</p>
-                                            <p className="text-xs text-muted-foreground sm:hidden">
+                                            <p className="text-xs text-muted-foreground dark:text-slate-300/85 sm:hidden">
                                                 {user.email}
                                             </p>
                                             {/* {user.technicianProfile && (
-                                                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                                                <p className="text-xs text-muted-foreground dark:text-slate-300/85 flex items-center gap-1">
                                                     <Wrench className="h-3 w-3" />
                                                     {user.technicianProfile.bio?.slice(0, 30) || 'Technician'}
                                                 </p>
@@ -139,7 +139,7 @@ export async function UserList({
                                 </TableCell>
                                 <TableCell className="hidden sm:table-cell">
                                     <div className="flex items-center gap-2">
-                                        <Mail className="h-3.5 w-3.5 text-muted-foreground" />
+                                        <Mail className="h-3.5 w-3.5 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="text-sm">{user.email}</span>
                                     </div>
                                 </TableCell>
@@ -151,7 +151,7 @@ export async function UserList({
                                 </TableCell>
                                 <TableCell className="hidden lg:table-cell">
                                     {user.technicianProfile ? (
-                                        <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                                        <div className="flex items-center gap-1 text-sm text-muted-foreground dark:text-slate-300/85">
                                             <MapPin className="h-3.5 w-3.5" />
                                             {user.technicianProfile.location || 'N/A'}
                                         </div>

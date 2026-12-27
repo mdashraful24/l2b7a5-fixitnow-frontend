@@ -82,7 +82,7 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
             <div className="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight text-foreground">Booking Details</h1>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                         Booking ID: <span className="font-mono text-xs">{booking.id}</span>
                     </p>
                 </div>
@@ -101,7 +101,7 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                     <p className={`font-semibold ${statusConfig.softText}`}>
                         Status: {statusConfig.label}
                     </p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                         This booking was {statusConfig.label.toLowerCase()} on {formatDateTime(booking.updatedAt)}
                     </p>
                 </div>
@@ -122,14 +122,14 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                         <CardContent className="space-y-4">
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div className="space-y-1">
-                                    <p className="text-sm font-medium text-muted-foreground">Service</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Service</p>
                                     <p className="text-base font-semibold text-foreground">{booking.service.title}</p>
-                                    <p className="text-sm text-muted-foreground">
+                                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                                         {booking.service.description}
                                     </p>
                                 </div>
                                 <div className="space-y-1">
-                                    <p className="text-sm font-medium text-muted-foreground">Category</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Category</p>
                                     <Badge variant="outline" className="px-2.5 py-3 text-sm bg-primary text-primary-foreground border-primary">
                                         {booking.service.category?.name || "General"}
                                     </Badge>
@@ -140,16 +140,16 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
 
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Scheduled Date</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Scheduled Date</p>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <CalendarDays className="h-4 w-4 text-muted-foreground" />
+                                        <CalendarDays className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="text-foreground">{formatDate(booking.scheduledAt)}</span>
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Scheduled Time</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Scheduled Time</p>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <Clock className="h-4 w-4 text-muted-foreground" />
+                                        <Clock className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="text-foreground">{formatTime(booking.scheduledAt)}</span>
                                     </div>
                                 </div>
@@ -158,9 +158,9 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                             <Separator />
 
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Address</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Address</p>
                                 <div className="flex items-start gap-2 mt-1">
-                                    <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
+                                    <MapPin className="h-4 w-4 text-muted-foreground dark:text-slate-300/85 mt-0.5" />
                                     <span className="text-foreground">{booking.address}</span>
                                 </div>
                             </div>
@@ -169,9 +169,9 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                                 <>
                                     <Separator />
                                     <div>
-                                        <p className="text-sm font-medium text-muted-foreground">Notes</p>
+                                        <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Notes</p>
                                         <div className="flex items-start gap-2 mt-1">
-                                            <FileText className="h-4 w-4 text-muted-foreground mt-0.5" />
+                                            <FileText className="h-4 w-4 text-muted-foreground dark:text-slate-300/85 mt-0.5" />
                                             <p className="text-sm text-foreground">{booking.notes}</p>
                                         </div>
                                     </div>
@@ -191,24 +191,24 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                         <CardContent>
                             <div className="grid gap-4 sm:grid-cols-3 -mt-3">
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Price</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Price</p>
                                     <div className="flex items-center gap-1 mt-1">
-                                        <DollarSign className="h-4 w-4 text-muted-foreground" />
+                                        <DollarSign className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="text-lg font-bold text-foreground dark:text-blue-500">${booking.totalAmount}</span>
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Duration</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Duration</p>
                                     <p className="text-lg font-bold text-foreground mt-1">{booking.service.duration} mins</p>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Hourly Rate</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Hourly Rate</p>
                                     <p className="text-lg font-bold text-foreground mt-1">${booking.service.hourlyRate}/hr</p>
                                 </div>
                             </div>
 
                             {/* <div className="mt-4">
-                                <p className="text-sm font-medium text-gray-600">Availability</p>
+                                <p className="text-sm font-medium text-gray-600 dark:text-slate-300/85">Availability</p>
                                 <Badge className="mt-1" variant={booking.service.isAvailable ? "default" : "secondary"}>
                                     {booking.service.isAvailable ? "Available" : "Unavailable"}
                                 </Badge>
@@ -229,22 +229,22 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                         </CardHeader>
                         <CardContent className="space-y-3">
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Name</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Name</p>
                                 <div className="flex items-center gap-2 mt-1">
-                                    <User className="h-4 w-4 text-muted-foreground" />
+                                    <User className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                     <span className="font-semibold text-foreground">{booking.customer.name}</span>
                                 </div>
                             </div>
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Email</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Email</p>
                                 <div className="flex items-center gap-2 mt-1">
-                                    <Mail className="h-4 w-4 text-muted-foreground" />
+                                    <Mail className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                     <span className="text-sm text-foreground">{booking.customer.email}</span>
                                 </div>
                             </div>
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Customer ID</p>
-                                <p className="text-xs font-mono text-muted-foreground mt-1">{booking.customer.id}</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Customer ID</p>
+                                <p className="text-xs font-mono text-muted-foreground dark:text-slate-300/85 mt-1">{booking.customer.id}</p>
                             </div>
                         </CardContent>
                     </Card>
@@ -259,41 +259,41 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                         </CardHeader>
                         <CardContent className="space-y-3">
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Name</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Name</p>
                                 <div className="flex items-center gap-2 mt-1">
-                                    <User className="h-4 w-4 text-muted-foreground" />
+                                    <User className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                     <span className="font-semibold text-foreground">{booking.technician.user.name}</span>
                                 </div>
                             </div>
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Email</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Email</p>
                                 <div className="flex items-center gap-2 mt-1">
-                                    <Mail className="h-4 w-4 text-muted-foreground" />
+                                    <Mail className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                     <span className="text-sm text-foreground">{booking.technician.user.email}</span>
                                 </div>
                             </div>
                             {booking.technician.rating > 0 && (
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Rating</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Rating</p>
                                     <div className="flex items-center gap-1 mt-1">
                                         <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                                         <span className="font-semibold text-foreground">{booking.technician.rating.toFixed(1)}</span>
-                                        <span className="text-sm text-muted-foreground">
+                                        <span className="text-sm text-muted-foreground dark:text-slate-300/85">
                                             ({booking.technician.totalReviews} reviews)
                                         </span>
                                     </div>
                                 </div>
                             )}
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Location</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Location</p>
                                 <div className="flex items-center gap-2 mt-1">
-                                    <MapPin className="h-4 w-4 text-muted-foreground" />
+                                    <MapPin className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                     <span className="text-sm text-foreground">{booking.technician.location}</span>
                                 </div>
                             </div>
                             {/* {booking.technician.skills.length > 0 && (
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Skills</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Skills</p>
                                     <div className="flex flex-wrap gap-1 mt-1">
                                         {booking.technician.skills.slice(0, 4).map((skill, index) => (
                                             <Badge key={index} variant="outline" className="text-xs">
@@ -309,17 +309,17 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                                 </div>
                             )} */}
                             {/* <div>
-                                <p className="text-sm font-medium text-muted-foreground">Experience</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Experience</p>
                                 <p className="text-sm mt-1">{booking.technician.experience}</p>
                             </div>
                             {booking.technician.bio && (
                                 <div>
-                                    <p className="text-sm font-medium text-muted-foreground">Bio</p>
-                                    <p className="text-sm mt-1 text-muted-foreground">{booking.technician.bio}</p>
+                                    <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Bio</p>
+                                    <p className="text-sm mt-1 text-muted-foreground dark:text-slate-300/85">{booking.technician.bio}</p>
                                 </div>
                             )} */}
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Technician Status</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Technician Status</p>
                                 <Badge
                                     className="mt-1"
                                     variant={booking.technician.user.status === "ACTIVE" ? "default" : "destructive"}
@@ -334,21 +334,21 @@ export default async function BookingDetailsPage({ params }: BookingDetailsPageP
                     {/* <Card>
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
-                                <Clock className="h-5 w-5 text-muted-foreground" />
+                                <Clock className="h-5 w-5 text-muted-foreground dark:text-slate-300/85" />
                                 Timeline
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Created</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Created</p>
                                 <p className="text-sm">{formatDateTime(booking.createdAt)}</p>
                             </div>
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Last Updated</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Last Updated</p>
                                 <p className="text-sm">{formatDateTime(booking.updatedAt)}</p>
                             </div>
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Scheduled</p>
+                                <p className="text-sm font-medium text-muted-foreground dark:text-slate-300/85">Scheduled</p>
                                 <p className="text-sm">{formatDateTime(booking.scheduledAt)}</p>
                             </div>
                         </CardContent>

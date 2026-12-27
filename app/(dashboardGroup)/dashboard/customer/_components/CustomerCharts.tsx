@@ -91,7 +91,7 @@ export default function CustomerCharts({
                             </BarChart>
                         </ResponsiveContainer>
                     ) : (
-                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                        <div className="flex h-full items-center justify-center text-muted-foreground dark:text-slate-300/85">
                             No booking data available
                         </div>
                     )}
@@ -123,7 +123,7 @@ export default function CustomerCharts({
                             </PieChart>
                         </ResponsiveContainer>
                     ) : (
-                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                        <div className="flex h-full items-center justify-center text-muted-foreground dark:text-slate-300/85">
                             No status data available
                         </div>
                     )}
@@ -158,7 +158,7 @@ export default function CustomerCharts({
                             </LineChart>
                         </ResponsiveContainer>
                     ) : (
-                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                        <div className="flex h-full items-center justify-center text-muted-foreground dark:text-slate-300/85">
                             No weekly data available
                         </div>
                     )}
@@ -203,7 +203,7 @@ export default function CustomerCharts({
                             </BarChart>
                         </ResponsiveContainer>
                     ) : (
-                        <div className="flex h-full items-center justify-center text-muted-foreground">
+                        <div className="flex h-full items-center justify-center text-muted-foreground dark:text-slate-300/85">
                             No service data available
                         </div>
                     )}

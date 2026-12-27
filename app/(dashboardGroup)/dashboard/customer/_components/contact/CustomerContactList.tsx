@@ -203,7 +203,7 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
                     <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground dark:text-slate-300/85" />
                         <Input
                             placeholder="Search by subject or message..."
                             value={searchTerm}
@@ -217,7 +217,7 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
                                 type="button"
                                 onClick={handleClearSearch}
                                 aria-label="Clear search"
-                                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm px-1 text-muted-foreground hover:text-foreground"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm px-1 text-muted-foreground dark:text-slate-300/85 hover:text-foreground"
                             >
                                 ✕
                             </button>
@@ -239,7 +239,7 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
 
             {/* Search Results Info */}
             {/* {searchTerm && !searchLoading && !refreshLoading && (
-                <div className="text-sm text-muted-foreground">
+                <div className="text-sm text-muted-foreground dark:text-slate-300/85">
                     Showing results for: <span className="font-medium text-foreground">&quot;{searchTerm}&quot;</span>
                     {contacts.length === 0 && " - No results found"}
                 </div>
@@ -248,17 +248,17 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
             {/* Stats */}
             {/* <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div className="bg-blue-50 dark:bg-blue-950/30 p-4 rounded-lg">
-                    <p className="text-sm text-muted-foreground">Total Messages</p>
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">Total Messages</p>
                     <p className="text-2xl font-bold">{meta?.total || 0}</p>
                 </div>
                 <div className="bg-green-50 dark:bg-green-950/30 p-4 rounded-lg">
-                    <p className="text-sm text-muted-foreground">Replied</p>
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">Replied</p>
                     <p className="text-2xl font-bold">
                         {contacts.filter((c: any) => c.reply && c.reply.trim() !== "").length}
                     </p>
                 </div>
                 <div className="bg-yellow-50 dark:bg-yellow-950/30 p-4 rounded-lg">
-                    <p className="text-sm text-muted-foreground">Pending</p>
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">Pending</p>
                     <p className="text-2xl font-bold">
                         {contacts.filter((c: any) => !c.reply || c.reply.trim() === "").length}
                     </p>
@@ -291,7 +291,7 @@ const CustomerContactList = ({ initialData }: CustomerContactListProps) => {
                             <TableRow>
                                 <TableCell colSpan={6} className="text-center py-8">
                                     <div className="flex flex-col items-center gap-2">
-                                        <Mail className="h-12 w-12 text-muted-foreground" />
+                                        <Mail className="h-12 w-12 text-muted-foreground dark:text-slate-300/85" />
                                         <p className="text-foreground">
                                             {searchTerm ? "No results found" : "No messages found"}
                                         </p>

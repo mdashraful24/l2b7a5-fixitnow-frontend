@@ -28,14 +28,14 @@ export function TimeSelector({
                     Step 2: Select a Time
                 </h2>
                 {bufferMinutes > 0 && (
-                    <span className="text-xs text-muted-foreground flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground dark:text-slate-300/85 flex items-center gap-1">
                         <Info className="h-3 w-3" />
                         {bufferMinutes} min notice
                         {/* Bookings require at least {bufferMinutes} minutes advance notice. */}
                     </span>
                 )}
             </div>
-            <p className="mb-4 text-sm text-muted-foreground">
+            <p className="mb-4 text-sm text-muted-foreground dark:text-slate-300/85">
                 Available times on <strong className="text-foreground">{formatDate(selectedSlot.startAt)}</strong> between{" "}
                 <strong className="text-foreground">{formatTime(selectedSlot.startAt)}</strong> and{" "}
                 <strong className="text-foreground">{formatTime(selectedSlot.endAt)}</strong>.
@@ -55,7 +55,7 @@ export function TimeSelector({
                 </div>
             ) : (
                 <>
-                    <p className="mb-3 text-xs text-muted-foreground">
+                    <p className="mb-3 text-xs text-muted-foreground dark:text-slate-300/85">
                         Showing {timeOptions.length} available time slots
                     </p>
                     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">

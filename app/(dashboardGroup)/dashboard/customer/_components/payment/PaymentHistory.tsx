@@ -63,7 +63,7 @@ export function PaymentHistory() {
     if (loading) {
         return (
             <div className="flex justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <Loader2 className="h-8 w-8 animate-spin text-primary dark:text-blue-500" />
             </div>
         );
     }
@@ -71,9 +71,9 @@ export function PaymentHistory() {
     if (payments.length === 0) {
         return (
             <div className="text-center py-12">
-                <CreditCard className="mx-auto h-12 w-12 text-gray-300" />
-                <h3 className="mt-4 text-lg font-semibold text-gray-600">No payment history</h3>
-                <p className="mt-1 text-sm text-gray-400">You haven&apos;t made any payments yet.</p>
+                <CreditCard className="mx-auto h-12 w-12 text-gray-300 dark:text-slate-300/85" />
+                <h3 className="mt-4 text-lg font-semibold text-gray-600 dark:text-slate-300/85">No payment history</h3>
+                <p className="mt-1 text-sm text-gray-400 dark:text-slate-300/85">You haven&apos;t made any payments yet.</p>
             </div>
         );
     }
@@ -81,27 +81,27 @@ export function PaymentHistory() {
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-sm">
-                <thead className="bg-gray-50">
+                <thead className="bg-gray-50 dark:bg-muted/40">
                     <tr>
-                        <th className="px-4 py-3 text-left font-medium text-gray-600">Transaction ID</th>
-                        <th className="px-4 py-3 text-left font-medium text-gray-600">Service</th>
-                        <th className="px-4 py-3 text-left font-medium text-gray-600">Amount</th>
-                        <th className="px-4 py-3 text-left font-medium text-gray-600">Status</th>
-                        <th className="px-4 py-3 text-left font-medium text-gray-600">Date</th>
+                        <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-slate-300/85">Transaction ID</th>
+                        <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-slate-300/85">Service</th>
+                        <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-slate-300/85">Amount</th>
+                        <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-slate-300/85">Status</th>
+                        <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-slate-300/85">Date</th>
                     </tr>
                 </thead>
                 <tbody>
                     {payments.map((payment) => {
                         const status = statusConfig[payment.status] || statusConfig.PENDING;
                         return (
-                            <tr key={payment.id} className="border-t hover:bg-gray-50 transition-colors">
-                                <td className="px-4 py-3 font-mono text-xs text-gray-600">
+                            <tr key={payment.id} className="border-t hover:bg-gray-50 dark:hover:bg-muted/60 dark:bg-muted/40 transition-colors">
+                                <td className="px-4 py-3 font-mono text-xs text-gray-600 dark:text-slate-300/85">
                                     {payment.transactionId || payment.id.slice(0, 8)}
                                 </td>
-                                <td className="px-4 py-3 text-gray-700">
+                                <td className="px-4 py-3 text-gray-700 dark:text-slate-300/85">
                                     {payment.booking?.service?.title || "N/A"}
                                 </td>
-                                <td className="px-4 py-3 font-semibold text-primary">
+                                <td className="px-4 py-3 font-semibold text-primary dark:text-blue-500">
                                     ${payment.amount}
                                 </td>
                                 <td className="px-4 py-3">
@@ -110,7 +110,7 @@ export function PaymentHistory() {
                                         {status.label}
                                     </span>
                                 </td>
-                                <td className="px-4 py-3 text-gray-500">
+                                <td className="px-4 py-3 text-gray-500 dark:text-slate-300/85">
                                     {new Date(payment.createdAt).toLocaleDateString()}
                                 </td>
                             </tr>

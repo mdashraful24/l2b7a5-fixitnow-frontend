@@ -38,7 +38,7 @@ export function CancelBookingButton({ bookingId }: { bookingId: string }) {
                 </button>
                 <button
                     onClick={() => setShowConfirm(false)}
-                    className="rounded-lg border border-border bg-background px-2 py-1.5 text-xs text-foreground hover:bg-muted/50 transition"
+                    className="rounded-lg border border-border bg-background dark:bg-card px-2 py-1.5 text-xs text-foreground hover:bg-muted/50 transition"
                 >
                     No
                 </button>

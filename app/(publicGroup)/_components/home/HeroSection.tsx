@@ -94,7 +94,7 @@ export function HeroSection() {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_minmax(360px,.85fr)] xl:grid-cols-[1fr_minmax(430px,.9fr)] items-center gap-8 lg:gap-[5vw] xl:gap-[7vw] container mx-auto px-4 min-h-[calc(62vh-4rem)] pt-14">
                 {/* Left column */}
                 <div className="max-w-xl">
-                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.08em] text-blue-600">
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.08em] text-blue-600 dark:text-blue-500">
                         <span className="h-1.75 w-1.75 rounded-full bg-blue-500" />
                         {slide.eyebrow}
                     </div>
@@ -109,13 +109,13 @@ export function HeroSection() {
                             Find a Services <ArrowRight className="h-4 w-4" />
                         </Link>
                         <Link href="/all-categories" className="flex items-center gap-2.25 text-sm font-bold text-foreground border-2 border-blue-600 rounded-full px-5.25 py-2.5 hover:shadow-[0_8px_20px_oklch(.48_.16_245_/.22)] hover:-translate-y-0.5 transition-all">
-                            <span className="grid h-7 w-7 place-items-center rounded-full border pl-0.5 text-[10px] text-blue-600 bg-blue-100">
+                            <span className="grid h-7 w-7 place-items-center rounded-full border pl-0.5 text-[10px] text-blue-600 dark:text-blue-500 bg-blue-100">
                                 ▶
                             </span>
                             All Categories
                         </Link>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2.5 mt-9 text-[11px] text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2.5 mt-9 text-[11px] text-muted-foreground dark:text-slate-300/85">
                         <div className="flex pr-1">
                             {['JD', 'AK', 'LM'].map((initials, i) => (
                                 <span
@@ -195,7 +195,7 @@ export function HeroSection() {
                                         {slide.category}
                                     </small>
                                 </div>
-                                <span className="self-center text-xs font-extrabold text-primary">
+                                <span className="self-center text-xs font-extrabold text-primary dark:text-blue-500">
                                     {slide.price}
                                 </span>
                             </div>
@@ -216,7 +216,7 @@ export function HeroSection() {
 
                         {/* Floating badges */}
                         <div className="absolute left-[5%] top-[8%] flex items-center gap-2.25 rounded-xl border border-white/45 bg-white/90 px-3 py-2.5 shadow-[0_9px_20px_oklch(.2_.03_255_/.12)] text-foreground backdrop-blur-sm">
-                            <ShieldCheck className="h-4.25 w-4.25 text-primary" />
+                            <ShieldCheck className="h-4.25 w-4.25 text-primary dark:text-blue-500" />
                             <div className='text-black'>
                                 <strong className="block text-[10px]">Safety first</strong>
                                 <small className="block text-[9px]">
@@ -226,7 +226,7 @@ export function HeroSection() {
                         </div>
 
                         <div className="absolute right-[5%] bottom-[8%] flex items-center gap-2.25 rounded-xl border border-white/45 bg-white/90 px-3 py-2.5 shadow-[0_9px_20px_oklch(.2_.03_255_/.12)] text-foreground backdrop-blur-sm">
-                            <CalendarCheck2 className="h-4.25 w-4.25 text-primary" />
+                            <CalendarCheck2 className="h-4.25 w-4.25 text-primary dark:text-blue-500" />
                             <div className='text-black'>
                                 <strong className="block text-[10px]">Book in minutes</strong>
                                 <small className="block text-[9px]">

@@ -2,7 +2,7 @@ import { Award, Briefcase, Home, Sparkles, ThumbsUp, Toolbox, Users, Wrench } fr
 
 // Statistics data
 const stats = [
-    { label: "Happy Customers", value: "10K+", icon: Users, color: "text-blue-600" },
+    { label: "Happy Customers", value: "10K+", icon: Users, color: "text-blue-600 dark:text-blue-500" },
     { label: "Expert Professionals", value: "500+", icon: Briefcase, color: "text-emerald-600" },
     { label: "Services Offered", value: "200+", icon: Sparkles, color: "text-purple-600" },
     { label: "Satisfaction Rate", value: "98%", icon: ThumbsUp, color: "text-orange-600" },

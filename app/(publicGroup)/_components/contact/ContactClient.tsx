@@ -49,7 +49,7 @@ const ContactClient = ({ userData }: ContactClientProps) => {
             <div className="container mx-auto">
                 {/* Header */}
                 <div className="text-center mb-10">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-4">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 dark:text-blue-500 text-sm font-semibold mb-4">
                         <MessageSquare className="h-4 w-4" />
                         Get in Touch
                     </div>
@@ -73,7 +73,7 @@ const ContactClient = ({ userData }: ContactClientProps) => {
                                     <div key={index} className="flex gap-4">
                                         <div className="shrink-0">
                                             <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center">
-                                                <Icon className="h-5 w-5 text-blue-600" />
+                                                <Icon className="h-5 w-5 text-blue-600 dark:text-blue-500" />
                                             </div>
                                         </div>
                                         <div>
@@ -98,19 +98,19 @@ const ContactClient = ({ userData }: ContactClientProps) => {
                             <div className="flex gap-3 mb-6">
                                 <Link
                                     href="https://www.facebook.com/ashraful.islam.ratul2k"
-                                    className="w-11 h-11 rounded-full bg-blue-100 hover:bg-blue-50 flex items-center justify-center text-blue-600 hover:text-blue-800 transition-all hover:scale-110"
+                                    className="w-11 h-11 rounded-full bg-blue-100 hover:bg-blue-50 flex items-center justify-center text-blue-600 dark:text-blue-500 hover:text-blue-800 transition-all hover:scale-110"
                                 >
                                     <FacebookLogoIcon className="h-6 w-6" />
                                 </Link>
                                 <Link
                                     href="https://www.linkedin.com/in/ashraful-islam-ratul/"
-                                    className="w-11 h-11 rounded-full bg-blue-100 hover:bg-blue-50 flex items-center justify-center text-blue-600 hover:text-blue-800 transition-all hover:scale-110"
+                                    className="w-11 h-11 rounded-full bg-blue-100 hover:bg-blue-50 flex items-center justify-center text-blue-600 dark:text-blue-500 hover:text-blue-800 transition-all hover:scale-110"
                                 >
                                     <LinkedinLogoIcon className="h-6 w-6" />
                                 </Link>
                                 <Link
                                     href="https://github.com/mdashraful24"
-                                    className="w-11 h-11 rounded-full bg-blue-100 hover:bg-blue-50 flex items-center justify-center text-blue-600 hover:text-blue-800 transition-all hover:scale-110"
+                                    className="w-11 h-11 rounded-full bg-blue-100 hover:bg-blue-50 flex items-center justify-center text-blue-600 dark:text-blue-500 hover:text-blue-800 transition-all hover:scale-110"
                                 >
                                     <GithubLogoIcon className="h-6 w-6" />
                                 </Link>

@@ -172,11 +172,11 @@ export function TechnicianAvailabilityManager({
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                     <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                                        <Plus className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                                        <Plus className="w-5 h-5 text-blue-600 dark:text-blue-500" />
                                     </div>
                                     <div>
                                         <h2 className="text-lg font-semibold text-foreground">Create availability slot</h2>
-                                        <p className="text-sm text-muted-foreground">Add working hours that customers can book</p>
+                                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">Add working hours that customers can book</p>
                                     </div>
                                 </div>
                                 <button
@@ -184,7 +184,7 @@ export function TechnicianAvailabilityManager({
                                     disabled={creating}
                                     className="p-2 rounded-lg hover:bg-muted/70 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    <X className="w-5 h-5 text-muted-foreground" />
+                                    <X className="w-5 h-5 text-muted-foreground dark:text-slate-300/85" />
                                 </button>
                             </div>
                         </div>
@@ -196,20 +196,20 @@ export function TechnicianAvailabilityManager({
                                 <div className="mb-4 flex items-start justify-between gap-3">
                                     <div>
                                         <p className="text-sm font-semibold text-foreground">New availability window</p>
-                                        <p className="text-sm text-muted-foreground">Pick a day and the exact start/end times. The day will be adjusted automatically for Bangladesh time when needed.</p>
+                                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">Pick a day and the exact start/end times. The day will be adjusted automatically for Bangladesh time when needed.</p>
                                     </div>
                                 </div>
 
                                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                                     <div className="space-y-2">
                                         <label className="text-sm font-medium text-foreground flex items-center gap-2">
-                                            <Calendar className="w-4 h-4 text-muted-foreground" />
+                                            <Calendar className="w-4 h-4 text-muted-foreground dark:text-slate-300/85" />
                                             Day
                                         </label>
                                         <select
                                             value={newSlot.dayOfWeek}
                                             onChange={(event) => setNewSlot((current) => ({ ...current, dayOfWeek: event.target.value }))}
-                                            className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+                                            className="w-full rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
                                             required
                                         >
                                             <option value="">Select day</option>
@@ -221,40 +221,40 @@ export function TechnicianAvailabilityManager({
 
                                     <div className="space-y-2">
                                         <label className="text-sm font-medium text-foreground flex items-center gap-2">
-                                            <Clock className="w-4 h-4 text-muted-foreground" />
+                                            <Clock className="w-4 h-4 text-muted-foreground dark:text-slate-300/85" />
                                             Start time <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="datetime-local"
                                             value={newSlot.startAt}
                                             onChange={(event) => setNewSlot((current) => ({ ...current, startAt: event.target.value }))}
-                                            className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+                                            className="w-full rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
                                             required
                                         />
                                     </div>
 
                                     <div className="space-y-2">
                                         <label className="text-sm font-medium text-foreground flex items-center gap-2">
-                                            <Clock className="w-4 h-4 text-muted-foreground" />
+                                            <Clock className="w-4 h-4 text-muted-foreground dark:text-slate-300/85" />
                                             End time <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="datetime-local"
                                             value={newSlot.endAt}
                                             onChange={(event) => setNewSlot((current) => ({ ...current, endAt: event.target.value }))}
-                                            className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+                                            className="w-full rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
                                             required
                                         />
                                     </div>
 
                                     <div className="flex items-end">
-                                        <label className="flex w-full items-center justify-between gap-3 rounded-xl border border-input bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted/70 transition-colors duration-200 cursor-pointer">
+                                        <label className="flex w-full items-center justify-between gap-3 rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted/70 transition-colors duration-200 cursor-pointer">
                                             <span>Available for booking</span>
                                             <input
                                                 type="checkbox"
                                                 checked={newSlot.isAvailable}
                                                 onChange={(event) => setNewSlot((current) => ({ ...current, isAvailable: event.target.checked }))}
-                                                className="h-4 w-4 rounded border-input text-primary focus:ring-primary focus:ring-2"
+                                                className="h-4 w-4 rounded border-input text-primary dark:text-blue-500 focus:ring-primary focus:ring-2"
                                             />
                                         </label>
                                     </div>
@@ -308,7 +308,7 @@ export function TechnicianAvailabilityManager({
                             </div>
                             <div>
                                 <h2 className="text-lg font-semibold text-foreground">Current schedule</h2>
-                                <p className="text-sm text-muted-foreground">Manage your availability slots</p>
+                                <p className="text-sm text-muted-foreground dark:text-slate-300/85">Manage your availability slots</p>
                             </div>
                         </div>
                         <div className="text-sm text-foreground">
@@ -322,13 +322,13 @@ export function TechnicianAvailabilityManager({
                     {sortedSlots.length === 0 ? (
                         <div className="text-center py-12">
                             <div className="inline-flex items-center justify-center w-16 h-16 bg-muted/50 rounded-full mb-4">
-                                <Calendar className="w-8 h-8 text-muted-foreground" />
+                                <Calendar className="w-8 h-8 text-muted-foreground dark:text-slate-300/85" />
                             </div>
                             <p className="text-foreground font-medium">No availability slots yet</p>
-                            <p className="text-sm text-muted-foreground mt-1">
+                            <p className="text-sm text-muted-foreground dark:text-slate-300/85 mt-1">
                                 <button
                                     onClick={openModal}
-                                    className="text-primary hover:underline font-medium"
+                                    className="text-primary dark:text-blue-500 hover:underline font-medium"
                                 >
                                     Create your first availability slot
                                 </button>
@@ -387,11 +387,11 @@ export function TechnicianAvailabilityManager({
                                 >
                                     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5 items-start">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Day</label>
+                                            <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Day</label>
                                             <select
                                                 name="dayOfWeek"
                                                 defaultValue={slot.dayOfWeek}
-                                                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+                                                className="w-full rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
                                             >
                                                 {dayOptions.map((day) => (
                                                     <option key={day} value={day}>{day}</option>
@@ -400,30 +400,30 @@ export function TechnicianAvailabilityManager({
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Start <span className="text-red-500">*</span></label>
+                                            <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Start <span className="text-red-500">*</span></label>
                                             <input
                                                 name="startAt"
                                                 type="datetime-local"
                                                 defaultValue={toDateTimeLocal(slot.startAt)}
-                                                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+                                                className="w-full rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
                                                 required
                                             />
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">End <span className="text-red-500">*</span></label>
+                                            <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">End <span className="text-red-500">*</span></label>
                                             <input
                                                 name="endAt"
                                                 type="datetime-local"
                                                 defaultValue={toDateTimeLocal(slot.endAt)}
-                                                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+                                                className="w-full rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
                                                 required
                                             />
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</label>
-                                            <label className="flex items-center justify-between gap-3 rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium text-foreground cursor-pointer hover:bg-muted/70 transition-colors duration-200">
+                                            <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Status</label>
+                                            <label className="flex items-center justify-between gap-3 rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm font-medium text-foreground cursor-pointer hover:bg-muted/70 transition-colors duration-200">
                                                 <span className={slot.isAvailable ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}>
                                                     {slot.isAvailable ? "Available" : "Unavailable"}
                                                 </span>
@@ -431,13 +431,13 @@ export function TechnicianAvailabilityManager({
                                                     name="isAvailable"
                                                     type="checkbox"
                                                     defaultChecked={slot.isAvailable}
-                                                    className="h-4 w-4 rounded border-input text-primary focus:ring-primary focus:ring-2"
+                                                    className="h-4 w-4 rounded border-input text-primary dark:text-blue-500 focus:ring-primary focus:ring-2"
                                                 />
                                             </label>
                                         </div>
 
                                         <div className="flex flex-col gap-2 pt-2 md:pt-0">
-                                            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Update Slot</label>
+                                            <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Update Slot</label>
                                             <button
                                                 type="submit"
                                                 disabled={savingSlotId === slot.id}
@@ -472,7 +472,7 @@ export function TechnicianAvailabilityManager({
                         <button
                             onClick={() => handlePageChange(currentPage - 1)}
                             disabled={currentPage === 1}
-                            className="px-3 py-1.5 border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer hover:bg-gray-50 transition-colors dark:hover:text-black"
+                            className="px-3 py-1.5 border border-gray-300 dark:border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer hover:bg-gray-50 dark:hover:bg-muted/60 dark:bg-muted/40 transition-colors dark:hover:text-black"
                         >
                             <ChevronLeft className="h-5 w-5" />
                         </button>
@@ -482,7 +482,7 @@ export function TechnicianAvailabilityManager({
                         <button
                             onClick={() => handlePageChange(currentPage + 1)}
                             disabled={currentPage === totalPages}
-                            className="px-3 py-1.5 border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer hover:bg-gray-50 transition-colors dark:hover:text-black"
+                            className="px-3 py-1.5 border border-gray-300 dark:border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer hover:bg-gray-50 dark:hover:bg-muted/60 dark:bg-muted/40 transition-colors dark:hover:text-black"
                         >
                             <ChevronRight className="h-5 w-5" />
                         </button>
@@ -612,11 +612,11 @@ export function TechnicianAvailabilityManager({
 //                 <div className="px-6 py-5 border-b border-border bg-linear-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-950/20 dark:to-indigo-950/20">
 //                     <div className="flex items-center gap-3">
 //                         <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-//                             <Plus className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+//                             <Plus className="w-5 h-5 text-blue-600 dark:text-blue-500" />
 //                         </div>
 //                         <div>
 //                             <h2 className="text-lg font-semibold text-foreground">Create availability slot</h2>
-//                             <p className="text-sm text-muted-foreground">Add working hours that customers can book</p>
+//                             <p className="text-sm text-muted-foreground dark:text-slate-300/85">Add working hours that customers can book</p>
 //                         </div>
 //                     </div>
 //                 </div>
@@ -626,20 +626,20 @@ export function TechnicianAvailabilityManager({
 //                         <div className="mb-4 flex items-start justify-between gap-3">
 //                             <div>
 //                                 <p className="text-sm font-semibold text-foreground">New availability window</p>
-//                                 <p className="text-sm text-muted-foreground">Pick a day and the exact start/end times. The day will be adjusted automatically for Bangladesh time when needed.</p>
+//                                 <p className="text-sm text-muted-foreground dark:text-slate-300/85">Pick a day and the exact start/end times. The day will be adjusted automatically for Bangladesh time when needed.</p>
 //                             </div>
 //                         </div>
 
 //                         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
 //                             <div className="space-y-2">
 //                                 <label className="text-sm font-medium text-foreground flex items-center gap-2">
-//                                     <Calendar className="w-4 h-4 text-muted-foreground" />
+//                                     <Calendar className="w-4 h-4 text-muted-foreground dark:text-slate-300/85" />
 //                                     Day
 //                                 </label>
 //                                 <select
 //                                     value={newSlot.dayOfWeek}
 //                                     onChange={(event) => setNewSlot((current) => ({ ...current, dayOfWeek: event.target.value }))}
-//                                     className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+//                                     className="w-full rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
 //                                     required
 //                                 >
 //                                     <option value="">Select day</option>
@@ -651,40 +651,40 @@ export function TechnicianAvailabilityManager({
 
 //                             <div className="space-y-2">
 //                                 <label className="text-sm font-medium text-foreground flex items-center gap-2">
-//                                     <Clock className="w-4 h-4 text-muted-foreground" />
+//                                     <Clock className="w-4 h-4 text-muted-foreground dark:text-slate-300/85" />
 //                                     Start time <span className="text-red-500">*</span>
 //                                 </label>
 //                                 <input
 //                                     type="datetime-local"
 //                                     value={newSlot.startAt}
 //                                     onChange={(event) => setNewSlot((current) => ({ ...current, startAt: event.target.value }))}
-//                                     className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+//                                     className="w-full rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
 //                                     required
 //                                 />
 //                             </div>
 
 //                             <div className="space-y-2">
 //                                 <label className="text-sm font-medium text-foreground flex items-center gap-2">
-//                                     <Clock className="w-4 h-4 text-muted-foreground" />
+//                                     <Clock className="w-4 h-4 text-muted-foreground dark:text-slate-300/85" />
 //                                     End time <span className="text-red-500">*</span>
 //                                 </label>
 //                                 <input
 //                                     type="datetime-local"
 //                                     value={newSlot.endAt}
 //                                     onChange={(event) => setNewSlot((current) => ({ ...current, endAt: event.target.value }))}
-//                                     className="w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+//                                     className="w-full rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
 //                                     required
 //                                 />
 //                             </div>
 
 //                             <div className="flex items-end">
-//                                 <label className="flex w-full items-center justify-between gap-3 rounded-xl border border-input bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted/70 transition-colors duration-200 cursor-pointer">
+//                                 <label className="flex w-full items-center justify-between gap-3 rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted/70 transition-colors duration-200 cursor-pointer">
 //                                     <span>Available for booking</span>
 //                                     <input
 //                                         type="checkbox"
 //                                         checked={newSlot.isAvailable}
 //                                         onChange={(event) => setNewSlot((current) => ({ ...current, isAvailable: event.target.checked }))}
-//                                         className="h-4 w-4 rounded border-input text-primary focus:ring-primary focus:ring-2"
+//                                         className="h-4 w-4 rounded border-input text-primary dark:text-blue-500 focus:ring-primary focus:ring-2"
 //                                     />
 //                                 </label>
 //                             </div>
@@ -726,7 +726,7 @@ export function TechnicianAvailabilityManager({
 //                             </div>
 //                             <div>
 //                                 <h2 className="text-lg font-semibold text-foreground">Current schedule</h2>
-//                                 <p className="text-sm text-muted-foreground">Manage your availability slots</p>
+//                                 <p className="text-sm text-muted-foreground dark:text-slate-300/85">Manage your availability slots</p>
 //                             </div>
 //                         </div>
 //                         <div className="text-sm text-foreground">
@@ -739,10 +739,10 @@ export function TechnicianAvailabilityManager({
 //                     {sortedSlots.length === 0 ? (
 //                         <div className="text-center py-12">
 //                             <div className="inline-flex items-center justify-center w-16 h-16 bg-muted/50 rounded-full mb-4">
-//                                 <Calendar className="w-8 h-8 text-muted-foreground" />
+//                                 <Calendar className="w-8 h-8 text-muted-foreground dark:text-slate-300/85" />
 //                             </div>
 //                             <p className="text-foreground font-medium">No availability slots yet</p>
-//                             <p className="text-sm text-muted-foreground mt-1">Create your first availability slot above</p>
+//                             <p className="text-sm text-muted-foreground dark:text-slate-300/85 mt-1">Create your first availability slot above</p>
 //                         </div>
 //                     ) : (
 //                         <div className="space-y-4">
@@ -797,11 +797,11 @@ export function TechnicianAvailabilityManager({
 //                                 >
 //                                     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5 items-start">
 //                                         <div className="space-y-1">
-//                                             <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Day</label>
+//                                             <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Day</label>
 //                                             <select
 //                                                 name="dayOfWeek"
 //                                                 defaultValue={slot.dayOfWeek}
-//                                                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+//                                                 className="w-full rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
 //                                             >
 //                                                 {dayOptions.map((day) => (
 //                                                     <option key={day} value={day}>{day}</option>
@@ -810,30 +810,30 @@ export function TechnicianAvailabilityManager({
 //                                         </div>
 
 //                                         <div className="space-y-1">
-//                                             <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Start <span className="text-red-500">*</span></label>
+//                                             <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Start <span className="text-red-500">*</span></label>
 //                                             <input
 //                                                 name="startAt"
 //                                                 type="datetime-local"
 //                                                 defaultValue={toDateTimeLocal(slot.startAt)}
-//                                                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+//                                                 className="w-full rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
 //                                                 required
 //                                             />
 //                                         </div>
 
 //                                         <div className="space-y-1">
-//                                             <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">End <span className="text-red-500">*</span></label>
+//                                             <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">End <span className="text-red-500">*</span></label>
 //                                             <input
 //                                                 name="endAt"
 //                                                 type="datetime-local"
 //                                                 defaultValue={toDateTimeLocal(slot.endAt)}
-//                                                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
+//                                                 className="w-full rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200"
 //                                                 required
 //                                             />
 //                                         </div>
 
 //                                         <div className="space-y-1">
-//                                             <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</label>
-//                                             <label className="flex items-center justify-between gap-3 rounded-lg border border-input bg-background px-3 py-2 text-sm font-medium text-foreground cursor-pointer hover:bg-muted/70 transition-colors duration-200">
+//                                             <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Status</label>
+//                                             <label className="flex items-center justify-between gap-3 rounded-lg border border-input bg-background dark:bg-card px-3 py-2 text-sm font-medium text-foreground cursor-pointer hover:bg-muted/70 transition-colors duration-200">
 //                                                 <span className={slot.isAvailable ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}>
 //                                                     {slot.isAvailable ? "Available" : "Unavailable"}
 //                                                 </span>
@@ -841,13 +841,13 @@ export function TechnicianAvailabilityManager({
 //                                                     name="isAvailable"
 //                                                     type="checkbox"
 //                                                     defaultChecked={slot.isAvailable}
-//                                                     className="h-4 w-4 rounded border-input text-primary focus:ring-primary focus:ring-2"
+//                                                     className="h-4 w-4 rounded border-input text-primary dark:text-blue-500 focus:ring-primary focus:ring-2"
 //                                                 />
 //                                             </label>
 //                                         </div>
 
 //                                         <div className="flex flex-col gap-2 pt-2 md:pt-0">
-//                                             <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Update Slot</label>
+//                                             <label className="text-xs font-medium text-muted-foreground dark:text-slate-300/85 uppercase tracking-wider">Update Slot</label>
 //                                             <button
 //                                                 type="submit"
 //                                                 disabled={savingSlotId === slot.id}

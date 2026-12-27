@@ -17,9 +17,9 @@ export async function BookingList({
             <div className="py-12 text-center">
                 <div className="flex flex-col items-center gap-2">
                     <Calendar className="h-12 w-12 text-muted-foreground/50" />
-                    <p className="text-muted-foreground">No bookings found.</p>
+                    <p className="text-muted-foreground dark:text-slate-300/85">No bookings found.</p>
                     {result.message && (
-                        <p className="text-sm text-muted-foreground">{result.message}</p>
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">{result.message}</p>
                     )}
                 </div>
             </div>
@@ -67,9 +67,9 @@ export async function BookingList({
 //             <div className="py-12 text-center">
 //                 <div className="flex flex-col items-center gap-2">
 //                     <Calendar className="h-12 w-12 text-muted-foreground/50" />
-//                     <p className="text-muted-foreground">No bookings found.</p>
+//                     <p className="text-muted-foreground dark:text-slate-300/85">No bookings found.</p>
 //                     {result.message && (
-//                         <p className="text-sm text-muted-foreground">{result.message}</p>
+//                         <p className="text-sm text-muted-foreground dark:text-slate-300/85">{result.message}</p>
 //                     )}
 //                 </div>
 //             </div>

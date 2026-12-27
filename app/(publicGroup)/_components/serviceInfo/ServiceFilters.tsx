@@ -23,7 +23,7 @@ function FilterSection({
     return (
         <section className="border-b border-border/70 pb-5 last:border-0 last:pb-0">
             <div className="mb-3 flex items-center gap-2">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="flex size-7 items-center justify-center rounded-lg bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground">
                     {icon}
                 </span>
                 <h3 className="text-sm font-semibold text-foreground">{title}</h3>
@@ -100,11 +100,11 @@ export function ServiceFilters({ categories }: ServiceFiltersProps) {
                     variant="outline"
                     size="sm"
                     onClick={clearAllFilters}
-                    className="w-full justify-center rounded-xl border-dashed text-muted-foreground hover:text-foreground"
+                    className="w-full justify-center rounded-xl border-dashed text-muted-foreground dark:text-slate-300/85 hover:text-foreground"
                 >
                     <FilterX className="size-4" />
                     Clear all filters
-                    <span className="ml-0.5 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                    <span className="ml-0.5 rounded-full bg-primary/10 dark:bg-primary/95 px-1.5 py-0.5 text-[10px] font-semibold text-primary dark:text-primary-foreground">
                         {activeCount}
                     </span>
                 </Button>
@@ -114,7 +114,7 @@ export function ServiceFilters({ categories }: ServiceFiltersProps) {
                 <div className="no-scrollbar max-h-64 space-y-1.5 overflow-y-auto pr-1">
                     <label
                         htmlFor="service-category-all"
-                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-2.5 py-2 text-sm transition-colors hover:bg-muted/70 has-[:checked]:border-primary/25 has-[:checked]:bg-primary/10 has-[:checked]:text-primary"
+                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-2.5 py-2 text-sm transition-colors hover:bg-muted/70 has-[:checked]:border-primary/25 has-[:checked]:bg-primary/10 has-[:checked]:text-primary dark:has-[:checked]:text-blue-500"
                     >
                         <input
                             id="service-category-all"
@@ -132,7 +132,7 @@ export function ServiceFilters({ categories }: ServiceFiltersProps) {
                         <label
                             key={category.id}
                             htmlFor={`service-category-${category.id}`}
-                            className="flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-2.5 py-2 text-sm transition-colors hover:bg-muted/70 has-[:checked]:border-primary/25 has-[:checked]:bg-primary/10 has-[:checked]:text-primary"
+                            className="flex cursor-pointer items-center gap-3 rounded-xl border border-transparent px-2.5 py-2 text-sm transition-colors hover:bg-muted/70 has-[:checked]:border-primary/25 has-[:checked]:bg-primary/10 has-[:checked]:text-primary dark:has-[:checked]:text-blue-500"
                         >
                             <input
                                 id={`service-category-${category.id}`}
@@ -163,7 +163,7 @@ export function ServiceFilters({ categories }: ServiceFiltersProps) {
                         aria-label="Minimum price"
                         className="h-10 rounded-xl py-2 text-sm"
                     />
-                    <span className="text-muted-foreground">—</span>
+                    <span className="text-muted-foreground dark:text-slate-300/85">—</span>
                     <Input
                         type="number"
                         min={0}
@@ -202,7 +202,7 @@ export function ServiceFilters({ categories }: ServiceFiltersProps) {
                             </button>
                         );
                     })}
-                    <span className="ml-1 text-xs font-medium text-muted-foreground">
+                    <span className="ml-1 text-xs font-medium text-muted-foreground dark:text-slate-300/85">
                         {rating > 0 ? `${rating}+ stars` : "Any rating"}
                     </span>
                 </div>

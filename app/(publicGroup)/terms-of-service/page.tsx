@@ -154,7 +154,7 @@ const TermsOfServicePage = () => {
                                 <Link
                                     key={index}
                                     href={`#${section.title.toLowerCase().replace(/\s+/g, '-')}`}
-                                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-full bg-slate-100 hover:bg-blue-100 transition-colors text-foreground/80 hover:text-blue-600"
+                                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-full bg-slate-100 hover:bg-blue-100 transition-colors text-foreground/80 hover:text-blue-600 dark:hover:text-blue-500"
                                 >
                                     <Icon className="h-3 w-3" />
                                     {section.title}
@@ -171,7 +171,7 @@ const TermsOfServicePage = () => {
                     {/* Introduction */}
                     <div className="bg-blue-50 dark:bg-muted rounded-2xl p-6 md:p-8 mb-10">
                         <div className="flex items-start gap-4">
-                            <BookOpen className="h-6 w-6 text-blue-600 shrink-0 mt-1" />
+                            <BookOpen className="h-6 w-6 text-blue-600 dark:text-blue-500 shrink-0 mt-1" />
                             <div>
                                 <h2 className="text-xl font-bold mb-2">Welcome to FixItNow</h2>
                                 <p className="text-foreground/80">
@@ -197,7 +197,7 @@ const TermsOfServicePage = () => {
                                         <CardHeader>
                                             <div className="flex items-center gap-3">
                                                 <div className="p-2 bg-blue-50 rounded-lg">
-                                                    <Icon className="h-6 w-6 text-blue-600" />
+                                                    <Icon className="h-6 w-6 text-blue-600 dark:text-blue-500" />
                                                 </div>
                                                 <CardTitle className="text-xl">{section.title}</CardTitle>
                                             </div>
@@ -206,7 +206,7 @@ const TermsOfServicePage = () => {
                                             <ul className="space-y-2">
                                                 {section.content.map((item, itemIndex) => (
                                                     <li key={itemIndex} className="flex items-start gap-3">
-                                                        <CheckCircle className="h-4 w-4 text-blue-600 shrink-0 mt-1" />
+                                                        <CheckCircle className="h-4 w-4 text-blue-600 dark:text-blue-500 shrink-0 mt-1" />
                                                         <span className="text-[1rem] text-foreground/80">{item}</span>
                                                     </li>
                                                 ))}
@@ -223,7 +223,7 @@ const TermsOfServicePage = () => {
                         <Card className="border-0 shadow-sm">
                             <CardHeader>
                                 <CardTitle className="text-xl flex items-center gap-2">
-                                    <Shield className="h-5 w-5 text-blue-600" />
+                                    <Shield className="h-5 w-5 text-blue-600 dark:text-blue-500" />
                                     Governing Law
                                 </CardTitle>
                             </CardHeader>
@@ -239,7 +239,7 @@ const TermsOfServicePage = () => {
                         <Card className="border-0 shadow-sm">
                             <CardHeader>
                                 <CardTitle className="text-xl flex items-center gap-2">
-                                    <Clock className="h-5 w-5 text-blue-600" />
+                                    <Clock className="h-5 w-5 text-blue-600 dark:text-blue-500" />
                                     Modifications
                                 </CardTitle>
                             </CardHeader>
@@ -274,7 +274,7 @@ const TermsOfServicePage = () => {
                             </div>
 
                             {/* <Link href="/contact" className="mt-4 inline-block">
-                                <Button variant="outline" className="text-black bg-white border-white hover:text-blue-600 cursor-pointer">
+                                <Button variant="outline" className="text-black bg-white border-white hover:text-blue-600 dark:hover:text-blue-500 cursor-pointer">
                                     Contact Support
                                 </Button>
                             </Link> */}
@@ -283,7 +283,7 @@ const TermsOfServicePage = () => {
 
                     {/* Back to Top */}
                     {/* <div className="mt-8 text-center">
-                        <Link href="#" className="text-blue-600 hover:underline inline-flex items-center gap-2">
+                        <Link href="#" className="text-blue-600 dark:text-blue-500 hover:underline inline-flex items-center gap-2">
                             <ArrowRight className="h-4 w-4" />
                             Back to Top
                         </Link>
@@ -296,7 +296,7 @@ const TermsOfServicePage = () => {
                 <div className="container mx-auto px-4 text-center">
                     <p className="text-sm text-foreground/70">
                         By using FixItNow, you agree to these Terms of Service and our
-                        <Link href="/privacy-policy" className="text-blue-600 hover:underline mx-1">
+                        <Link href="/privacy-policy" className="text-blue-600 dark:text-blue-500 hover:underline mx-1">
                             Privacy Policy
                         </Link>
                     </p>

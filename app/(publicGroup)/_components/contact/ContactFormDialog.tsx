@@ -261,7 +261,7 @@ const ContactFormDialog = ({
                     <div className="space-y-6">
                         <div className="space-y-2">
                             <Label htmlFor="name" className="flex items-center gap-2">
-                                <User className="h-4 w-4 text-blue-600" />
+                                <User className="h-4 w-4 text-blue-600 dark:text-blue-500" />
                                 Full Name <span className="text-red-500">*</span>
                             </Label>
                             <Input
@@ -287,7 +287,7 @@ const ContactFormDialog = ({
 
                         <div className="space-y-2">
                             <Label htmlFor="email" className="flex items-center gap-2">
-                                <Mail className="h-4 w-4 text-blue-600" />
+                                <Mail className="h-4 w-4 text-blue-600 dark:text-blue-500" />
                                 Email Address <span className="text-red-500">*</span>
                             </Label>
                             <Input
@@ -313,7 +313,7 @@ const ContactFormDialog = ({
 
                         <div className="space-y-2">
                             <Label htmlFor="subject" className="flex items-center gap-2">
-                                <MessageSquare className="h-4 w-4 text-blue-600" />
+                                <MessageSquare className="h-4 w-4 text-blue-600 dark:text-blue-500" />
                                 Subject
                             </Label>
                             <Input
@@ -330,7 +330,7 @@ const ContactFormDialog = ({
 
                         <div className="space-y-2">
                             <Label htmlFor="message" className="flex items-center gap-2">
-                                <MessageSquare className="h-4 w-4 text-blue-600" />
+                                <MessageSquare className="h-4 w-4 text-blue-600 dark:text-blue-500" />
                                 Message <span className="text-red-500">*</span>
                             </Label>
                             <Textarea

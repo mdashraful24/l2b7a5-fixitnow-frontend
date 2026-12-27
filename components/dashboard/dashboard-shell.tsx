@@ -43,9 +43,9 @@ type DashboardShellProps = {
 };
 
 const roleBadgeClass: Record<DashboardRole, string> = {
-    ADMIN: "bg-violet-500/10 text-violet-600 dark:text-violet-300",
-    CUSTOMER: "bg-sky-500/10 text-sky-600 dark:text-sky-300",
-    TECHNICIAN: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+    ADMIN: "bg-blue-500/10 text-blue-600 dark:text-blue-300",
+    CUSTOMER: "bg-blue-500/10 text-blue-600 dark:text-blue-300",
+    TECHNICIAN: "bg-blue-500/10 text-blue-600 dark:text-blue-300",
 };
 
 const themeOptions = [
@@ -123,9 +123,9 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
             onClick={() => setUserMenuOpen((value) => !value)}
             aria-expanded={userMenuOpen}
             aria-haspopup="menu"
-            className={`flex w-full items-center rounded-lg text-left transition-colors hover:bg-card ${isCollapsed
+            className={`flex w-full items-center rounded-lg text-left transition-colors hover:bg-card dark:hover:bg-muted/70 ${isCollapsed
                 ? "justify-center p-1"
-                : "gap-3 bg-card p-3"
+                : "gap-3 bg-card dark:bg-muted/50 p-3"
                 }`}
         >
             <Avatar className="size-9 shrink-0">
@@ -137,7 +137,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
             {!isCollapsed && (
                 <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{user.name || "User"}</p>
-                    {/* <p className="truncate text-xs text-muted-foreground">{user.email || "No email"}</p> */}
+                    {/* <p className="truncate text-xs text-muted-foreground dark:text-slate-300/85">{user.email || "No email"}</p> */}
                     <span
                         className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${roleBadgeClass[role]}`}
                     >
@@ -147,7 +147,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
             )}
             {!isCollapsed && (
                 <ChevronUp
-                    className={`size-6 shrink-0 text-muted-foreground transition-transform duration-200 ${userMenuOpen ? "rotate-180" : ""
+                    className={`size-6 shrink-0 text-muted-foreground dark:text-slate-300/85 transition-transform duration-200 ${userMenuOpen ? "rotate-180" : ""
                         }`}
                 />
             )}
@@ -159,7 +159,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
         onNavigate?: () => void,
         onToggle?: () => void,
     ) => (
-        <div className="flex h-full flex-col bg-muted/30">
+        <div className="flex h-full flex-col bg-muted/30 dark:bg-card">
             <div
                 className={`flex h-16 shrink-0 items-center border-b border-border/70 ${isCollapsed
                     ? "justify-center px-2 -mr-3"
@@ -173,7 +173,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                             size="icon"
                             onClick={onToggle}
                             aria-label="Toggle dashboard navigation"
-                            className="hidden md:block shrink-0 text-muted-foreground hover:text-foreground"
+                            className="hidden md:block shrink-0 text-muted-foreground dark:text-slate-300/85 hover:text-foreground"
                         >
                             <Menu className="size-5" />
                         </Button>
@@ -194,7 +194,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                 {dashboardNav[role].map((group) => (
                     <div key={group.label} className="mb-6 last:mb-0">
                         {!isCollapsed && (
-                            <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70">
+                            <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70 dark:text-slate-300/70">
                                 {group.label}
                             </p>
                         )}
@@ -210,8 +210,8 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                             ? "justify-center px-0 py-2.5"
                                             : "gap-3 px-3 py-2.5"
                                             } ${active
-                                                ? "bg-primary/10 text-primary dark:bg-primary/15"
-                                                : "text-muted-foreground hover:bg-card hover:text-foreground"
+                                                ? "bg-primary/10 text-primary dark:text-blue-500 dark:bg-primary/15"
+                                                : "text-muted-foreground dark:text-slate-300/85 hover:bg-card dark:hover:bg-muted hover:text-foreground"
                                             }`}
                                     >
                                         <item.icon className="size-4 shrink-0" />
@@ -260,7 +260,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                 </Avatar>
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-medium">{user.name || "User"}</p>
-                                    <p className="truncate text-xs text-muted-foreground">
+                                    <p className="truncate text-xs text-muted-foreground dark:text-slate-300/85">
                                         {user.email || "No email"}
                                     </p>
                                 </div>
@@ -273,7 +273,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                         </div>
 
                         <div className="my-1 h-px bg-border" />
-                        <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70">
+                        <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70 dark:text-slate-300/70">
                             Account
                         </p>
                         <Link
@@ -283,7 +283,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                 setUserMenuOpen(false);
                                 onNavigate?.();
                             }}
-                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground dark:text-slate-300/85 transition-colors hover:bg-muted hover:text-foreground"
                         >
                             <UserRound className="size-4" />
                             My Profile
@@ -295,7 +295,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                 setUserMenuOpen(false);
                                 onNavigate?.();
                             }}
-                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground dark:text-slate-300/85 transition-colors hover:bg-muted hover:text-foreground"
                         >
                             <Settings2 className="size-4" />
                             Edit Profile
@@ -307,7 +307,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                 setUserMenuOpen(false);
                                 onNavigate?.();
                             }}
-                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground dark:text-slate-300/85 transition-colors hover:bg-muted hover:text-foreground"
                         >
                             <CalendarDays className="size-4" />
                             My Activity
@@ -319,14 +319,14 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                 setUserMenuOpen(false);
                                 onNavigate?.();
                             }}
-                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground dark:text-slate-300/85 transition-colors hover:bg-muted hover:text-foreground"
                         >
                             <Home className="size-4" />
                             Back to Site
                         </Link>
 
                         <div className="my-1 h-px bg-border" />
-                        <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70">
+                        <p className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70 dark:text-slate-300/70">
                             Appearance
                         </p>
                         <div className="grid grid-cols-3 gap-1">
@@ -344,8 +344,8 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                                             setUserMenuOpen(false);
                                         }}
                                         className={`flex flex-col items-center gap-1 rounded-lg px-1 py-2 text-[11px] font-medium cursor-pointer transition-colors ${active
-                                            ? "bg-primary/10 text-primary"
-                                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                            ? "bg-primary/10 text-primary dark:text-blue-500"
+                                            : "text-muted-foreground dark:text-slate-300/85 hover:bg-muted dark:hover:bg-muted/70 hover:text-foreground"
                                             }`}
                                     >
                                         <Icon className="size-4" />
@@ -383,7 +383,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
     return (
         <div className="flex min-h-screen bg-background">
             <aside
-                className={`relative z-50 hidden shrink-0 border-r border-border/70 bg-muted/30 md:block ${collapsed ? "w-19" : "w-66"
+                className={`relative z-50 hidden shrink-0 border-r border-border/70 bg-muted/30 dark:bg-card md:block ${collapsed ? "w-19" : "w-66"
                     }`}
             >
                 <div className="sticky top-0 z-50 h-screen">
@@ -398,8 +398,8 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                             <Wrench size={17} strokeWidth={2.5} />
                         </span>
                         <div className="min-w-0">
-                            <p className="truncate font-bold text-foreground">FixIt<span className="text-[#425eff]">Now</span></p>
-                            <p className="truncate text-xs text-muted-foreground">{dashboardRoleLabel[role]}</p>
+                            <p className="truncate font-bold text-foreground">FixIt<span className="text-[#425eff] dark:text-blue-500">Now</span></p>
+                            <p className="truncate text-xs text-muted-foreground dark:text-slate-300/85">{dashboardRoleLabel[role]}</p>
                         </div>
                     </div>
 

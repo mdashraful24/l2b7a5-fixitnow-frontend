@@ -33,7 +33,7 @@ const AdminUsersPage = async ({
             {statsResult.success && statsResult.data ? (
                 <UserStatsCards stats={statsResult.data} />
             ) : (
-                <div className="rounded-xl border bg-card p-6 text-center text-muted-foreground">
+                <div className="rounded-xl border bg-card p-6 text-center text-muted-foreground dark:text-slate-300/85">
                     Failed to load user statistics
                 </div>
             )}

@@ -20,7 +20,7 @@ export default async function TechnicianUpdateProfilePage() {
         return (
             <div className="rounded-xl border border-border bg-card p-8 shadow-sm">
                 <h1 className="text-2xl font-bold text-foreground">Technician profile not found</h1>
-                <p className="mt-2 text-sm text-muted-foreground">Your account does not have a technician profile attached yet.</p>
+                <p className="mt-2 text-sm text-muted-foreground dark:text-slate-300/85">Your account does not have a technician profile attached yet.</p>
             </div>
         );
     }
@@ -31,7 +31,7 @@ export default async function TechnicianUpdateProfilePage() {
         return (
             <div className="rounded-xl border border-border bg-card p-8 shadow-sm">
                 <h1 className="text-2xl font-bold text-foreground">Unable to load profile</h1>
-                <p className="mt-2 text-sm text-muted-foreground">{response.message || "Please try again later."}</p>
+                <p className="mt-2 text-sm text-muted-foreground dark:text-slate-300/85">{response.message || "Please try again later."}</p>
             </div>
         );
     }
@@ -42,7 +42,7 @@ export default async function TechnicianUpdateProfilePage() {
         <div className="space-y-6">
             <div>
                 <h1 className="text-2xl font-bold text-foreground">Edit Profile</h1>
-                <p className="mt-1 text-sm text-muted-foreground">Keep your public profile accurate so customers can find and trust you.</p>
+                <p className="mt-1 text-sm text-muted-foreground dark:text-slate-300/85">Keep your public profile accurate so customers can find and trust you.</p>
             </div>
 
             {/* grid gap-6 xl:grid-cols-[1.15fr_0.85fr] */}
@@ -65,45 +65,45 @@ export default async function TechnicianUpdateProfilePage() {
                 </div>
 
                 {/* <div className="space-y-6">
-                    <div className="rounded-2xl border bg-white p-6 shadow-sm">
-                        <h2 className="text-lg font-semibold text-gray-900">Public snapshot</h2>
-                        <div className="mt-4 space-y-3 text-sm text-gray-600">
+                    <div className="rounded-2xl border bg-white dark:bg-card p-6 shadow-sm">
+                        <h2 className="text-lg font-semibold text-gray-900 dark:text-foreground">Public snapshot</h2>
+                        <div className="mt-4 space-y-3 text-sm text-gray-600 dark:text-slate-300/85">
                             <div>
-                                <p className="font-medium text-gray-700">Rating</p>
+                                <p className="font-medium text-gray-700 dark:text-slate-300/85">Rating</p>
                                 <p>{technician.rating} from {technician.reviewStats.totalReviews} reviews</p>
                             </div>
                             <div>
-                                <p className="font-medium text-gray-700">Experience</p>
+                                <p className="font-medium text-gray-700 dark:text-slate-300/85">Experience</p>
                                 <p>{technician.experience || "Not specified"}</p>
                             </div>
                             <div>
-                                <p className="font-medium text-gray-700">Location</p>
+                                <p className="font-medium text-gray-700 dark:text-slate-300/85">Location</p>
                                 <p>{technician.location || "Not specified"}</p>
                             </div>
                             <div>
-                                <p className="font-medium text-gray-700">Skills</p>
+                                <p className="font-medium text-gray-700 dark:text-slate-300/85">Skills</p>
                                 <p>{technician.skills?.length ? technician.skills.join(", ") : "No skills added yet"}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border bg-white p-6 shadow-sm">
-                        <h2 className="text-lg font-semibold text-gray-900">Offered services</h2>
+                    <div className="rounded-2xl border bg-white dark:bg-card p-6 shadow-sm">
+                        <h2 className="text-lg font-semibold text-gray-900 dark:text-foreground">Offered services</h2>
                         <div className="mt-4 space-y-3">
                             {technician.services?.length ? (
                                 technician.services.map((service: any) => (
                                     <div key={service.id} className="rounded-xl border p-4">
                                         <div className="flex items-start justify-between gap-4">
                                             <div>
-                                                <p className="font-semibold text-gray-900">{service.title}</p>
-                                                <p className="mt-1 text-sm text-gray-500 line-clamp-2">{service.description}</p>
+                                                <p className="font-semibold text-gray-900 dark:text-foreground">{service.title}</p>
+                                                <p className="mt-1 text-sm text-gray-500 dark:text-slate-300/85 line-clamp-2">{service.description}</p>
                                             </div>
-                                            <div className="text-right text-sm font-semibold text-primary">${service.price}</div>
+                                            <div className="text-right text-sm font-semibold text-primary dark:text-blue-500">${service.price}</div>
                                         </div>
                                     </div>
                                 ))
                             ) : (
-                                <div className="rounded-xl border border-dashed bg-gray-50 p-6 text-sm text-gray-500">
+                                <div className="rounded-xl border border-dashed bg-gray-50 dark:bg-muted/40 p-6 text-sm text-gray-500 dark:text-slate-300/85">
                                     No services linked to this technician profile.
                                 </div>
                             )}

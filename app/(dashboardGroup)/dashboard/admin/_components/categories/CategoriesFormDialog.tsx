@@ -160,7 +160,7 @@ export function CategoriesFormDialog({ mode, category }: CategoriesFormDialogPro
                     </div>
 
                     {mode === "edit" && (
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-muted-foreground dark:text-slate-300/85">
                             Toggle to {isActive ? "deactivate" : "activate"} this category
                         </p>
                     )}

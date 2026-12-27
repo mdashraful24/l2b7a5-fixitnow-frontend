@@ -159,7 +159,7 @@ export function BookingForm({ service, onSlotChange, onTimeChange }: BookingForm
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             {showBufferInfo && (
-                <div className="rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/30 p-3 text-sm text-blue-700 dark:text-blue-300">
+                <div className="rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/30 p-3 text-sm text-blue-700 dark:text-blue-500">
                     <div className="flex items-start gap-2">
                         <Info className="mt-0.5 h-4 w-4 shrink-0" />
                         <div>

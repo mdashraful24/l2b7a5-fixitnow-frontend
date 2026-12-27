@@ -29,13 +29,13 @@ export function PaymentSuccessLoading() {
         //                     Verifying your payment
         //                 </p>
         //             </div>
-        //             <p className="mt-3 text-sm text-muted-foreground">
+        //             <p className="mt-3 text-sm text-muted-foreground dark:text-slate-300/85">
         //                 Please wait while we confirm your transaction securely.
         //             </p>
         //         </div>
 
         //         {/* Security Message */}
-        //         <p className="mt-6 text-xs text-muted-foreground">
+        //         <p className="mt-6 text-xs text-muted-foreground dark:text-slate-300/85">
         //             🔒 Do not refresh or close this page
         //         </p>
         //     </div>

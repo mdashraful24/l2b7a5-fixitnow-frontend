@@ -37,7 +37,7 @@ const AdminBookingsPage = async ({
                     <h2 className="text-xl font-semibold text-foreground">
                         All Bookings
                     </h2>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                         View all bookings.
                     </p>
                 </div>

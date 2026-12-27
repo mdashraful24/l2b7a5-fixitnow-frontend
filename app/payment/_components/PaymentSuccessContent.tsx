@@ -79,7 +79,7 @@ export function PaymentSuccessClient() {
         return (
             <div className="flex min-h-[80vh] items-center justify-center px-4">
                 <div className="text-center">
-                    <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
+                    <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary dark:text-blue-500" />
 
                     <h2 className="mt-6 text-xl font-semibold">
                         Confirming your payment...
@@ -108,7 +108,7 @@ export function PaymentSuccessClient() {
                         Payment Verification Failed
                     </h1>
 
-                    <p className="mt-3 text-muted-foreground">
+                    <p className="mt-3 text-muted-foreground dark:text-slate-300/85">
                         {error}
                     </p>
 
@@ -279,8 +279,8 @@ export function PaymentSuccessClient() {
 //     if (loading) {
 //         return (
 //             <div className="flex min-h-[80vh] flex-col items-center justify-center">
-//                 <Loader2 className="h-12 w-12 animate-spin text-primary" />
-//                 <p className="mt-4 text-muted-foreground">Confirming your payment...</p>
+//                 <Loader2 className="h-12 w-12 animate-spin text-primary dark:text-blue-500" />
+//                 <p className="mt-4 text-muted-foreground dark:text-slate-300/85">Confirming your payment...</p>
 //             </div>
 //         );
 //     }
@@ -293,7 +293,7 @@ export function PaymentSuccessClient() {
 //                         <XCircle className="h-12 w-12 text-red-600 dark:text-red-400" />
 //                     </div>
 //                     <h1 className="text-3xl font-bold">Payment Confirmation Error</h1>
-//                     <p className="mt-3 text-muted-foreground">{error}</p>
+//                     <p className="mt-3 text-muted-foreground dark:text-slate-300/85">{error}</p>
 //                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
 //                         {bookingIdParam && (
 //                             <Link href={`/dashboard/customer/bookings/${bookingIdParam}/payment-details`}>
@@ -316,7 +316,7 @@ export function PaymentSuccessClient() {
 //                     <CheckCircle className="h-12 w-12 text-green-600 dark:text-green-400" />
 //                 </div>
 //                 <h1 className="text-3xl font-bold text-foreground">Payment Successful! 🎉</h1>
-//                 <p className="mt-3 text-muted-foreground">
+//                 <p className="mt-3 text-muted-foreground dark:text-slate-300/85">
 //                     Your payment has been confirmed. Your booking is now confirmed and the technician has been notified.
 //                 </p>
 //                 {paymentConfirmed && (

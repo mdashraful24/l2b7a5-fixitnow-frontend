@@ -45,14 +45,14 @@ const ContactCountBadge = ({ className }: ContactCountBadgeProps) => {
         return (
             <Card className={`border-border/80 bg-card p-5 shadow-sm ${className ?? ""}`}>
                 <CardHeader className="flex flex-row justify-between p-0">
-                    <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                    <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground dark:text-slate-300/85">
                         Messages
                         <div>
                             <p className="text-2xl font-semibold tracking-tight text-foreground">...</p>
                         </div>
                     </CardTitle>
                     <div className="grid size-10 place-items-center rounded-lg bg-blue-500/10">
-                        <Mail className="size-5 text-blue-600 dark:text-blue-400" />
+                        <Mail className="size-5 text-blue-600 dark:text-blue-500" />
                     </div>
                 </CardHeader>
             </Card>
@@ -63,7 +63,7 @@ const ContactCountBadge = ({ className }: ContactCountBadgeProps) => {
         <Link href="/dashboard/admin/contacts" className="block">
             <Card className={`border-border/80 bg-card p-5 shadow-sm transition-shadow hover:shadow-md ${className ?? ""}`}>
                 <CardHeader className="flex flex-row justify-between p-0">
-                    <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                    <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground dark:text-slate-300/85">
                         Messages
                         <div className="mt-4 flex items-center gap-2">
                             <p className="text-2xl font-semibold tracking-tight text-foreground">{count}</p>
@@ -79,7 +79,7 @@ const ContactCountBadge = ({ className }: ContactCountBadgeProps) => {
                         </div>
                     </CardTitle>
                     <div className="grid size-10 place-items-center rounded-lg bg-blue-500/10">
-                        <Mail className="size-5 text-blue-600 dark:text-blue-400" />
+                        <Mail className="size-5 text-blue-600 dark:text-blue-500" />
                     </div>
                 </CardHeader>
             </Card>

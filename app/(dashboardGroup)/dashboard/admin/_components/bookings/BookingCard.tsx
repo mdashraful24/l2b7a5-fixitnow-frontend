@@ -56,7 +56,7 @@ export function BookingCard({ booking }: BookingCardProps) {
                                     {statusConfig.label}
                                 </Badge>
                             </div>
-                            <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
+                            <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground dark:text-slate-300/85">
                                 <Clock className="h-3.5 w-3.5 shrink-0" />
                                 <span>{formatDate(booking.scheduledAt)} at {formatTime(booking.scheduledAt)}</span>
                             </div>
@@ -70,7 +70,7 @@ export function BookingCard({ booking }: BookingCardProps) {
                                 {/* Customer Info */}
                                 <div className="space-y-1.5">
                                     <h1 className="text-base font-semibold text-foreground">Customer Info</h1>
-                                    <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+                                    <div className="flex flex-col gap-1 text-sm text-muted-foreground dark:text-slate-300/85">
                                         <div className="flex items-center gap-1">
                                             <User className="h-3.5 w-3.5 shrink-0" />
                                             <span className="font-medium text-foreground">{booking.customer.name}</span>
@@ -85,7 +85,7 @@ export function BookingCard({ booking }: BookingCardProps) {
                                 {/* Technician Info */}
                                 <div className="space-y-1.5">
                                     <h1 className="text-base font-semibold text-foreground">Technician Info</h1>
-                                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                                    <div className="flex items-center gap-1 text-sm text-muted-foreground dark:text-slate-300/85">
                                         <Wrench className="h-3.5 w-3.5 shrink-0" />
                                         <span className="text-foreground">{booking.technician.user.name}</span>
                                         {booking.technician.rating > 0 && (
@@ -100,10 +100,10 @@ export function BookingCard({ booking }: BookingCardProps) {
                                 {/* Address */}
                                 <div className="flex items-start gap-2 text-sm">
                                     <div className="flex items-center gap-1">
-                                        <MapPin className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                                        <MapPin className="h-3.5 w-3.5 shrink-0 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="font-semibold text-foreground">Booking Location : </span>
                                     </div>
-                                    <span className="line-clamp-1 text-muted-foreground">{booking.address}</span>
+                                    <span className="line-clamp-1 text-muted-foreground dark:text-slate-300/85">{booking.address}</span>
                                 </div>
 
                                 {/* Service Details */}
@@ -112,8 +112,8 @@ export function BookingCard({ booking }: BookingCardProps) {
                                         <DollarSign className="h-4 w-4" />
                                         <span>${booking.totalAmount}</span>
                                     </div>
-                                    <span className="text-muted-foreground">•</span>
-                                    <span className="text-muted-foreground">{booking.service.duration} mins</span>
+                                    <span className="text-muted-foreground dark:text-slate-300/85">•</span>
+                                    <span className="text-muted-foreground dark:text-slate-300/85">{booking.service.duration} mins</span>
                                 </div>
                             </div>
                         </div>
@@ -123,7 +123,7 @@ export function BookingCard({ booking }: BookingCardProps) {
                             <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-8 px-3 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                                className="h-8 px-3 text-xs font-medium text-zinc-600 dark:text-slate-300/85 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
                             >
                                 View Details →
                             </Button>

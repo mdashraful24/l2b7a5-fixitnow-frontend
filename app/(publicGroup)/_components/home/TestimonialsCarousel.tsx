@@ -66,7 +66,7 @@ export const TestimonialsCarousel = ({
                         >
                             <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-300">
                                 {/* Quote icon */}
-                                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                                     <Quote className="h-5 w-5" />
                                 </div>
 
@@ -105,13 +105,13 @@ export const TestimonialsCarousel = ({
                                                 "Unknown User"}
                                         </p>
 
-                                        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                                            <BadgeCheck className="h-3.5 w-3.5 text-primary" />
+                                        <p className="flex items-center gap-1 text-xs text-muted-foreground dark:text-slate-300/85">
+                                            <BadgeCheck className="h-3.5 w-3.5 text-primary dark:text-blue-500" />
                                             Verified Customer
                                         </p>
                                     </div>
 
-                                    <span className="ml-auto shrink-0 text-xs text-muted-foreground">
+                                    <span className="ml-auto shrink-0 text-xs text-muted-foreground dark:text-slate-300/85">
                                         {formatDate(testimonial.createdAt)}
                                     </span>
                                 </div>

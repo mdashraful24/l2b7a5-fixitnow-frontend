@@ -58,7 +58,7 @@ const UserStatusManager = ({ user }: { user: IAdminUsers }) => {
             <Card>
                 <CardHeader>
                     <CardTitle className="text-foreground">Status Management</CardTitle>
-                    <CardDescription className="text-muted-foreground">
+                    <CardDescription className="text-muted-foreground dark:text-slate-300/85">
                         Update user account status
                     </CardDescription>
                 </CardHeader>
@@ -89,7 +89,7 @@ const UserStatusManager = ({ user }: { user: IAdminUsers }) => {
                             </Button>
                         </div>
                         {/* {isUpdating && (
-                        <p className="text-sm text-muted-foreground text-center animate-pulse">
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85 text-center animate-pulse">
                             Updating status...
                         </p>
                     )} */}

@@ -158,7 +158,7 @@ export default function MyProfile({ user }: MyProfileProps) {
                                                 </Badge>
                                             ))
                                         ) : (
-                                            <p className="text-sm text-muted-foreground">No skills listed</p>
+                                            <p className="text-sm text-muted-foreground dark:text-slate-300/85">No skills listed</p>
                                         )}
                                     </div>
                                 </InfoCard>
@@ -190,12 +190,12 @@ export default function MyProfile({ user }: MyProfileProps) {
                             <InfoCard title="Administrator Information" icon={<Shield />}>
                                 <div className="space-y-2">
                                     <div className="flex items-center gap-2 text-sm">
-                                        <UserIcon className="h-4 w-4 text-muted-foreground" />
+                                        <UserIcon className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="font-medium">Role:</span>
                                         <span>Administrator</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-sm">
-                                        <Calendar className="h-4 w-4 text-muted-foreground" />
+                                        <Calendar className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="font-medium">Joined:</span>
                                         <span>{new Date(user.createdAt).toLocaleDateString()}</span>
                                     </div>
@@ -208,13 +208,13 @@ export default function MyProfile({ user }: MyProfileProps) {
                             <InfoCard title="Customer Information" icon={<UserIcon />}>
                                 <div className="space-y-2">
                                     <div className="flex items-center gap-2 text-sm">
-                                        <Calendar className="h-4 w-4 text-muted-foreground" />
+                                        <Calendar className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                         <span className="font-medium">Member since:</span>
                                         <span>{new Date(user.createdAt).toLocaleDateString()}</span>
                                     </div>
                                     {user.address && (
                                         <div className="flex items-center gap-2 text-sm">
-                                            <MapPin className="h-4 w-4 text-muted-foreground" />
+                                            <MapPin className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                                             <span className="font-medium">Location:</span>
                                             <span>{user.address}</span>
                                         </div>

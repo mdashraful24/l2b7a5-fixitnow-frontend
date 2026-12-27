@@ -162,7 +162,7 @@ export function Navbar({ user }: NavbarProps) {
                                                         <p className="truncate text-sm font-medium">
                                                             {user?.data?.name || 'User'}
                                                         </p>
-                                                        <p className="truncate text-xs text-muted-foreground">
+                                                        <p className="truncate text-xs text-muted-foreground dark:text-slate-300/85">
                                                             {user?.data?.email || 'user@email.com'}
                                                         </p>
                                                     </div>
@@ -289,7 +289,7 @@ export function Navbar({ user }: NavbarProps) {
                                                 <AvatarImage src={user.data.imageUrl} alt={user.data.name} />
                                             )}
                                             <AvatarFallback className="bg-primary text-white">
-                                                {initials || <User className="size-5 text-primary" />}
+                                                {initials || <User className="size-5 text-primary dark:text-blue-500" />}
                                             </AvatarFallback>
                                         </Avatar>
                                     </div>
@@ -297,7 +297,7 @@ export function Navbar({ user }: NavbarProps) {
 
                                 <DropdownMenuContent
                                     align="end"
-                                    className="w-fit overflow-hidden rounded-2xl border bg-background p-0 shadow-xl"
+                                    className="w-fit overflow-hidden rounded-2xl border bg-background dark:bg-card p-0 shadow-xl"
                                 >
                                     <DropdownMenuLabel>
                                         {/* User Header */}
@@ -348,7 +348,7 @@ export function Navbar({ user }: NavbarProps) {
                                                         <item.icon className="size-4" />
                                                         <span>{item.label}</span>
                                                         {item.action === 'profile' && pathname === profileHref && (
-                                                            <span className="ml-auto text-xs text-primary">Active</span>
+                                                            <span className="ml-auto text-xs text-primary dark:text-blue-500">Active</span>
                                                         )}
                                                     </button>
                                                 </DropdownMenuItem>

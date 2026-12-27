@@ -67,7 +67,7 @@ export default async function ServiceDetailsPage({
                 <div className="container mx-auto flex items-center px-4 py-8">
                     <Link
                         href="/services"
-                        className="group inline-flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary dark:text-slate-400 dark:hover:text-blue-500"
+                        className="group inline-flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary dark:text-slate-300/85 dark:hover:text-blue-500"
                     >
                         <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
                         Back to services
@@ -102,7 +102,7 @@ export default async function ServiceDetailsPage({
                                 ) : (
                                     <div className="flex h-full items-center justify-center bg-linear-to-br from-primary/5 via-primary/10 to-primary/5">
                                         <div className="flex h-32 w-32 items-center justify-center rounded-3xl bg-white shadow-xl ring-1 ring-primary/10 dark:bg-card">
-                                            <Wrench className="h-16 w-16 text-primary" />
+                                            <Wrench className="h-16 w-16 text-primary dark:text-blue-500" />
                                         </div>
                                     </div>
                                 )}
@@ -181,7 +181,7 @@ export default async function ServiceDetailsPage({
                             {/* Service Highlights */}
                             <div className="mt-8 grid gap-4 sm:grid-cols-3">
                                 <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-border dark:bg-card">
-                                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:text-blue-500">
                                         <Clock3 className="h-5 w-5" />
                                     </div>
 
@@ -239,7 +239,7 @@ export default async function ServiceDetailsPage({
                                 <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-border dark:bg-card">
                                     <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                                         <div className="flex items-center gap-4">
-                                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:text-blue-500">
                                                 <User className="h-8 w-8" />
                                             </div>
 
@@ -281,7 +281,7 @@ export default async function ServiceDetailsPage({
 
                                         <Link
                                             href={`/technicians/${service.technician.id}`}
-                                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold transition-all hover:border-primary/30 hover:bg-blue-100 hover:text-primary dark:border-border dark:text-slate-300 dark:hover:bg-blue-700"
+                                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold transition-all hover:border-primary/30 hover:bg-blue-100 hover:text-primary dark:hover:text-blue-500 dark:border-border dark:text-slate-300/85 dark:hover:bg-blue-700"
                                         >
                                             View profile
                                             <ArrowRight className="h-4 w-4" />
@@ -322,7 +322,7 @@ export default async function ServiceDetailsPage({
                                     <div className="space-y-4">
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-3">
-                                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:text-blue-500">
                                                     <Clock3 className="h-4 w-4" />
                                                 </div>
 
@@ -338,7 +338,7 @@ export default async function ServiceDetailsPage({
 
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-3">
-                                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:text-blue-500">
                                                     <MapPin className="h-4 w-4" />
                                                 </div>
 
@@ -354,7 +354,7 @@ export default async function ServiceDetailsPage({
 
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-3">
-                                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:text-blue-500">
                                                     <ShieldCheck className="h-4 w-4" />
                                                 </div>
 
@@ -448,7 +448,7 @@ export default async function ServiceDetailsPage({
                                 {service.isAvailable && (
                                     <Link
                                         href={`/booking?serviceId=${service.id}`}
-                                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-primary shadow-lg transition-transform hover:-translate-y-0.5"
+                                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-primary dark:text-blue-500 shadow-lg transition-transform hover:-translate-y-0.5"
                                     >
                                         <CalendarCheck className="h-5 w-5" />
                                         Book Now

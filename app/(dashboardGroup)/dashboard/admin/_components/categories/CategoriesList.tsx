@@ -17,12 +17,12 @@ export async function CategoriesList({
             <div className="py-12 text-center">
                 <div className="flex flex-col items-center gap-3">
                     <div className="rounded-full bg-muted/30 p-4">
-                        <svg className="h-8 w-8 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="h-8 w-8 text-muted-foreground dark:text-slate-300/85" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                         </svg>
                     </div>
-                    <p className="text-muted-foreground">No categories found.</p>
-                    <p className="text-sm text-muted-foreground">Create your first category to get started.</p>
+                    <p className="text-muted-foreground dark:text-slate-300/85">No categories found.</p>
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85">Create your first category to get started.</p>
                 </div>
             </div>
         );
@@ -87,12 +87,12 @@ export async function CategoriesList({
 //             <div className="py-12 text-center">
 //                 <div className="flex flex-col items-center gap-3">
 //                     <div className="rounded-full bg-muted/30 p-4">
-//                         <svg className="h-8 w-8 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+//                         <svg className="h-8 w-8 text-muted-foreground dark:text-slate-300/85" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 //                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
 //                         </svg>
 //                     </div>
-//                     <p className="text-muted-foreground">No categories found.</p>
-//                     <p className="text-sm text-muted-foreground">Create your first category to get started.</p>
+//                     <p className="text-muted-foreground dark:text-slate-300/85">No categories found.</p>
+//                     <p className="text-sm text-muted-foreground dark:text-slate-300/85">Create your first category to get started.</p>
 //                 </div>
 //             </div>
 //         );

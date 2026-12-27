@@ -34,7 +34,7 @@ export function BookingSummary({ service, selectedSlot, selectedTime }: BookingS
                             />
                         ) : (
                             <div className="flex h-full w-full items-center justify-center bg-primary/10">
-                                <Wrench className="h-8 w-8 text-primary" />
+                                <Wrench className="h-8 w-8 text-primary dark:text-blue-500" />
                             </div>
                         )}
                     </div>
@@ -58,7 +58,7 @@ export function BookingSummary({ service, selectedSlot, selectedTime }: BookingS
                 <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide">Technician</h2>
                 <div className="flex items-center gap-4">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                        <User className="h-7 w-7 text-primary" />
+                        <User className="h-7 w-7 text-primary dark:text-blue-500" />
                     </div>
                     <div>
                         <p className="font-semibold text-foreground">{technician?.user.name}</p>
@@ -67,10 +67,10 @@ export function BookingSummary({ service, selectedSlot, selectedTime }: BookingS
                                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                                 <span className="font-medium text-foreground">{technician?.rating || "4.8"}</span>
                             </div>
-                            <span className="text-muted-foreground">({technician?.totalReviews || "128"} reviews)</span>
+                            <span className="text-muted-foreground dark:text-slate-300/85">({technician?.totalReviews || "128"} reviews)</span>
                         </div>
                         {technician?.location && (
-                            <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                            <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground dark:text-slate-300/85">
                                 <MapPin className="h-3.5 w-3.5" /> {technician.location}
                             </div>
                         )}

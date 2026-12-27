@@ -31,7 +31,7 @@ export function BookingCard({ booking, statusColors }: BookingCardProps) {
                         )}
                     </div>
 
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground dark:text-slate-300/85">
                         <span className="flex items-center gap-1">
                             <User className="h-3.5 w-3.5" />
                             {booking.technician?.user?.name}
@@ -72,7 +72,7 @@ export function BookingCard({ booking, statusColors }: BookingCardProps) {
                         )}
                         <Link
                             href={`/dashboard/customer/bookings/${booking.id}/pay`}
-                            className="flex items-center gap-1 rounded-lg border border-border bg-muted/30 px-3 py-1.5 text-sm font-semibold transition hover:border-primary/40 hover:text-primary"
+                            className="flex items-center gap-1 rounded-lg border border-border bg-muted/30 px-3 py-1.5 text-sm font-semibold transition hover:border-primary/40 hover:text-primary dark:hover:text-blue-500"
                         >
                             Details
                             <ArrowRight className="h-3.5 w-3.5" />

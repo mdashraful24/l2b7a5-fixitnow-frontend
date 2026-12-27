@@ -6,7 +6,7 @@ const steps = [
         title: "Search Services",
         description: "Browse through our extensive catalog of professional home services",
         icon: Search,
-        color: "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400"
+        color: "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-500"
     },
     {
         step: "02",

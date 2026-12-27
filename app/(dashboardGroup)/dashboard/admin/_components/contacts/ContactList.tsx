@@ -129,7 +129,7 @@ const ContactList = ({ initialContacts, initialMeta, searchTerm = "" }: ContactL
 
         if (diffHours < 24) {
             return (
-                <Badge className="bg-blue-100 text-blue-700 border-blue-200">
+                <Badge className="bg-blue-100 text-blue-700 dark:text-blue-500 border-blue-200">
                     <Clock className="h-3 w-3 mr-1" />
                     New
                 </Badge>
@@ -190,7 +190,7 @@ const ContactList = ({ initialContacts, initialMeta, searchTerm = "" }: ContactL
 
                 <div className="flex w-full flex-col gap-2 sm:flex-row xl:w-auto">
                     <div className="relative w-full xl:w-80">
-                        <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                        <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground dark:text-slate-300/85" />
                         <Input
                             defaultValue={searchTerm || ""}
                             onChange={(e) => handleSearch(e.target.value)}
@@ -245,7 +245,7 @@ const ContactList = ({ initialContacts, initialMeta, searchTerm = "" }: ContactL
                                     <div className="flex flex-col items-center gap-3">
                                         {currentSearchTerm ? (
                                             <>
-                                                <Search className="h-12 w-12 text-muted-foreground" />
+                                                <Search className="h-12 w-12 text-muted-foreground dark:text-slate-300/85" />
                                                 <h3 className="text-lg font-semibold text-foreground">No results found</h3>
                                                 <p className="text-sm text-foreground/80 max-w-md text-wrap break-all">
                                                     No contacts match your search term &quot;{currentSearchTerm}&quot;.
@@ -254,7 +254,7 @@ const ContactList = ({ initialContacts, initialMeta, searchTerm = "" }: ContactL
                                             </>
                                         ) : (
                                             <>
-                                                <Mail className="h-12 w-12 text-muted-foreground" />
+                                                <Mail className="h-12 w-12 text-muted-foreground dark:text-slate-300/85" />
                                                 <h3 className="text-lg font-semibold text-foreground">No messages yet</h3>
                                                 <p className="text-sm text-foreground/80">
                                                     When visitors send messages, they&apos;ll appear here.

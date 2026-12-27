@@ -46,7 +46,7 @@ export default async function BookingDetailPage({
                 <div>
                     <Link
                         href="/dashboard/customer/bookings"
-                        className="mb-2 inline-flex items-center gap-1.5 text-sm text-foreground/80 hover:text-primary transition-colors"
+                        className="mb-2 inline-flex items-center gap-1.5 text-sm text-foreground/80 hover:text-primary dark:hover:text-blue-500 transition-colors"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         Back to Bookings
@@ -84,7 +84,7 @@ export default async function BookingDetailPage({
                     </h2>
                     <div className="flex items-center gap-3">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                            <User className="h-6 w-6 text-primary" />
+                            <User className="h-6 w-6 text-primary dark:text-blue-500" />
                         </div>
                         <div>
                             <p className="font-semibold text-foreground">{booking.technician?.user?.name}</p>
@@ -109,7 +109,7 @@ export default async function BookingDetailPage({
                     </h2>
                     <div className="space-y-3 text-sm">
                         <div className="flex items-center gap-2">
-                            <Clock className="h-4 w-4 text-muted-foreground" />
+                            <Clock className="h-4 w-4 text-muted-foreground dark:text-slate-300/85" />
                             <span className="text-foreground">
                                 {new Date(booking.scheduledAt).toLocaleString("en-US", {
                                     weekday: "long",
@@ -137,7 +137,7 @@ export default async function BookingDetailPage({
                             </div>
                         )}
                         <div className="flex items-start gap-2">
-                            <MapPin className="h-4 w-4 shrink-0 text-muted-foreground mt-0.5" />
+                            <MapPin className="h-4 w-4 shrink-0 text-muted-foreground dark:text-slate-300/85 mt-0.5" />
                             <span className="text-foreground">{booking.address}</span>
                         </div>
                     </div>
@@ -226,7 +226,7 @@ export default async function BookingDetailPage({
             {/* Review Section */}
             {canReview && (
                 <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-                    <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                    <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground dark:text-slate-300/85">
                         <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" /> Review
                     </h2>
 
@@ -252,7 +252,7 @@ export default async function BookingDetailPage({
                                 </p>
                             )}
                             <div className="flex items-center gap-3">
-                                <p className="text-sm text-muted-foreground">
+                                <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                                     Reviewed on {new Date(booking.review?.createdAt || "").toLocaleDateString()}
                                 </p>
                                 <ReviewFormDialog
@@ -264,7 +264,7 @@ export default async function BookingDetailPage({
                         </div>
                     ) : (
                         <div className="space-y-4">
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                                 This booking is complete. Share your experience with the technician.
                             </p>
                             <ReviewFormDialog
@@ -290,7 +290,7 @@ export default async function BookingDetailPage({
             {/* Declined Status Message */}
             {booking.status === "DECLINED" && (
                 <div className="rounded-lg bg-muted/30 dark:bg-muted/20 p-4 border border-border">
-                    <p className="text-sm text-muted-foreground flex items-center gap-2">
+                    <p className="text-sm text-muted-foreground dark:text-slate-300/85 flex items-center gap-2">
                         <ThumbsDown className="h-4 w-4" />
                         This booking was declined by the technician.
                     </p>

@@ -54,7 +54,7 @@ const ContactDetailModal = ({
                 {/* Header */}
                 <DialogHeader className="border-b bg-muted/20 px-5 py-3">
                     <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-500">
                             <MessageSquare className="h-5 w-5" />
                         </div>
                         <div className="min-w-0">
@@ -70,7 +70,7 @@ const ContactDetailModal = ({
                         <div className="rounded-2xl border bg-card p-4">
                             <div className="flex flex-col gap-4">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground">
                                         <User className="h-5 w-5" />
                                     </div>
 
@@ -126,7 +126,7 @@ const ContactDetailModal = ({
                             <div className="space-y-5">
                                 {/* Customer Message */}
                                 <div className="flex items-start gap-3">
-                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
+                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-500">
                                         <User className="h-4 w-4" />
                                     </div>
 
@@ -184,7 +184,7 @@ const ContactDetailModal = ({
                                             </div>
 
                                             {contact.repliedBy?.email && (
-                                                <p className="mt-2 text-xs text-muted-foreground">
+                                                <p className="mt-2 text-xs text-muted-foreground dark:text-slate-300/85">
                                                     Reply sent by{" "}
                                                     <span className="font-medium">
                                                         {

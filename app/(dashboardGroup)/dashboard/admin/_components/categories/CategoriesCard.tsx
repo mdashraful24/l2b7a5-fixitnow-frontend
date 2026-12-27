@@ -26,7 +26,7 @@ export function CategoriesCard({ category }: CategoriesCardProps) {
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                            <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden text-primary">
+                            <div className="h-10 w-10 rounded-lg bg-primary/10 dark:bg-primary/95 flex items-center justify-center overflow-hidden text-primary dark:text-primary-foreground">
                                 {categoryImage && !imageError ? (
                                     <Image
                                         src={categoryImage}
@@ -42,7 +42,7 @@ export function CategoriesCard({ category }: CategoriesCardProps) {
                                 )}
                             </div>
                             <div className="flex flex-col gap-1">
-                                <CardTitle className="text-lg font-semibold tracking-tight text-foreground group-hover:text-primary dark:group-hover:text-blue-400 transition-colors duration-300">
+                                <CardTitle className="text-lg font-semibold tracking-tight text-foreground group-hover:text-primary dark:group-hover:text-blue-500 transition-colors duration-300">
                                     {category.name}
                                 </CardTitle>
                                 <Badge
@@ -91,18 +91,18 @@ export function CategoriesCard({ category }: CategoriesCardProps) {
 
                 <div className="space-y-2 mt-auto">
                     {/* {category.icon && (
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-slate-300/85">
                             <ImageIcon className="h-3.5 w-3.5" />
                             <span className="truncate">{category.icon}</span>
                         </div>
                     )} */}
 
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-slate-300/85">
                         <Link2 className="h-3.5 w-3.5" />
                         <span className="font-mono">ID: {category.id.slice(0, 8)}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-slate-300/85">
                         <Calendar className="h-3.5 w-3.5" />
                         <span>Created: {new Date(category.createdAt).toLocaleDateString()}</span>
                     </div>
@@ -164,7 +164,7 @@ export function CategoriesCard({ category }: CategoriesCardProps) {
 //                                 </div>
 //                             )}
 //                             <div className="flex flex-col gap-1">
-//                                 <CardTitle className="text-lg font-semibold tracking-tight group-hover:text-primary transition-colors duration-300">
+//                                 <CardTitle className="text-lg font-semibold tracking-tight group-hover:text-primary dark:group-hover:text-blue-500 transition-colors duration-300">
 //                                     {category.name}
 //                                 </CardTitle>
 //                                 <Badge
@@ -190,7 +190,7 @@ export function CategoriesCard({ category }: CategoriesCardProps) {
 //             <CardContent className="relative flex flex-1 flex-col space-y-4">
 //                 {category.description && (
 //                     <div className="relative flex-1 pl-4 border-l-2 border-primary/70 group-hover:border-primary transition-colors">
-//                         <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+//                         <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground dark:text-slate-300/85">
 //                             {category.description}
 //                         </p>
 //                     </div>
@@ -198,18 +198,18 @@ export function CategoriesCard({ category }: CategoriesCardProps) {
 
 //                 <div className="space-y-2 mt-auto">
 //                     {category.icon && (
-//                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
+//                         <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-slate-300/85">
 //                             <ImageIcon className="h-3.5 w-3.5" />
 //                             <span className="truncate">{category.icon}</span>
 //                         </div>
 //                     )}
 
-//                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
+//                     <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-slate-300/85">
 //                         <Link2 className="h-3.5 w-3.5" />
 //                         <span className="font-mono">ID: {category.id.slice(0, 8)}</span>
 //                     </div>
 
-//                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
+//                     <div className="flex items-center gap-2 text-xs text-muted-foreground dark:text-slate-300/85">
 //                         <Calendar className="h-3.5 w-3.5" />
 //                         <span>Created: {new Date(category.createdAt).toLocaleDateString()}</span>
 //                     </div>

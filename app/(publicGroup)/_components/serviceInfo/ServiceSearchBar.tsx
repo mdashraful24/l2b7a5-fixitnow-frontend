@@ -56,7 +56,7 @@ export function ServiceSearchBar({ initialValue = "" }: { initialValue?: string 
 
     return (
         <div className="relative w-full">
-            <div className="pointer-events-none absolute top-1/2 left-4 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <div className="pointer-events-none absolute top-1/2 left-4 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-primary/10 dark:bg-primary/95 text-primary dark:text-primary-foreground">
                 <Search className="size-4.5" />
             </div>
             <Input
@@ -72,7 +72,7 @@ export function ServiceSearchBar({ initialValue = "" }: { initialValue?: string 
                     type="button"
                     onClick={clearSearch}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-4 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+                    className="absolute top-1/2 right-4 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground dark:text-slate-300/85 transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
                 >
                     <X className="size-4" />
                 </button>

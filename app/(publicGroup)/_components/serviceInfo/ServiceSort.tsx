@@ -36,7 +36,7 @@ export function ServiceSort() {
             <label htmlFor="service-sort" className="sr-only">
                 Sort services
             </label>
-            <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground dark:text-slate-300/85" />
             <select
                 id="service-sort"
                 value={value}
@@ -49,7 +49,7 @@ export function ServiceSort() {
                     </option>
                 ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground dark:text-slate-300/85" />
         </div>
     );
 }

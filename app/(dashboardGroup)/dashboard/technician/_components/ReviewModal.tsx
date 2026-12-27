@@ -87,7 +87,7 @@ export function ReviewModal({ bookings, technicianName }: ReviewModalProps) {
                                             {averageRating.toFixed(1)}
                                         </span>
                                     </div>
-                                    <span className="text-sm text-gray-500">
+                                    <span className="text-sm text-gray-500 dark:text-slate-300/85">
                                         ({totalReviews} {totalReviews === 1 ? "review" : "reviews"})
                                     </span>
                                 </div>
@@ -101,12 +101,12 @@ export function ReviewModal({ bookings, technicianName }: ReviewModalProps) {
                         {reviews.length === 0 ? (
                             <div className="text-center py-8">
                                 <div className="flex justify-center mb-4">
-                                    <div className="rounded-full bg-gray-100 p-4">
-                                        <Star className="h-8 w-8 text-gray-400" />
+                                    <div className="rounded-full bg-gray-100 dark:bg-muted p-4">
+                                        <Star className="h-8 w-8 text-gray-400 dark:text-slate-300/85" />
                                     </div>
                                 </div>
-                                <p className="text-gray-600">No reviews yet</p>
-                                <p className="text-sm text-gray-400 mt-1">
+                                <p className="text-gray-600 dark:text-slate-300/85">No reviews yet</p>
+                                <p className="text-sm text-gray-400 dark:text-slate-300/85 mt-1">
                                     Reviews will appear here once customers complete their feedback
                                 </p>
                             </div>
@@ -114,7 +114,7 @@ export function ReviewModal({ bookings, technicianName }: ReviewModalProps) {
                             reviews.map((review, index) => (
                                 <div
                                     key={review.id}
-                                    className={`rounded-lg border p-4 ${index === 0 ? "border-yellow-200 bg-yellow-50" : "bg-white"
+                                    className={`rounded-lg border p-4 ${index === 0 ? "border-yellow-200 bg-yellow-50" : "bg-white dark:bg-card"
                                         }`}
                                 >
                                     {index === 0 && (
@@ -135,13 +135,13 @@ export function ReviewModal({ bookings, technicianName }: ReviewModalProps) {
                                             </div>
                                             {review.comment && (
                                                 <div className="flex items-start gap-2">
-                                                    <MessageCircle className="h-4 w-4 text-gray-400 mt-0.5" />
-                                                    <p className="text-sm text-gray-700 italic">
+                                                    <MessageCircle className="h-4 w-4 text-gray-400 dark:text-slate-300/85 mt-0.5" />
+                                                    <p className="text-sm text-gray-700 dark:text-slate-300/85 italic">
                                                         {review.comment}
                                                     </p>
                                                 </div>
                                             )}
-                                            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                                            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400 dark:text-slate-300/85">
                                                 <span>From: {review.customerName}</span>
                                                 <span>•</span>
                                                 <span>Service: {review.serviceTitle}</span>
@@ -176,7 +176,7 @@ export function ReviewModal({ bookings, technicianName }: ReviewModalProps) {
 
                     {reviews.length > 0 && (
                         <div className="border-t pt-4 mt-4">
-                            <div className="flex items-center justify-between text-sm text-gray-500">
+                            <div className="flex items-center justify-between text-sm text-gray-500 dark:text-slate-300/85">
                                 <div className="flex items-center gap-2">
                                     <ThumbsUp className="h-4 w-4 text-green-500" />
                                     <span>Satisfied: {reviews.filter(r => r.rating >= 4).length}</span>

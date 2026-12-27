@@ -72,7 +72,7 @@ export default function AdminBookingsDataTable({ bookings, compact = false }: Ad
                 <TableBody>
                     {bookings.length === 0 ? (
                         <TableRow>
-                            <TableCell colSpan={compact ? 8 : 10} className="text-center text-muted-foreground py-8">
+                            <TableCell colSpan={compact ? 8 : 10} className="text-center text-muted-foreground dark:text-slate-300/85 py-8">
                                 No bookings found
                             </TableCell>
                         </TableRow>
@@ -82,7 +82,7 @@ export default function AdminBookingsDataTable({ bookings, compact = false }: Ad
                                 {compact ? (
                                     // Compact row
                                     <>
-                                        <TableCell className="text-center font-medium text-muted-foreground">
+                                        <TableCell className="text-center font-medium text-muted-foreground dark:text-slate-300/85">
                                             {index + 1}
                                         </TableCell>
                                         <TableCell className="font-mono text-xs">
@@ -115,7 +115,7 @@ export default function AdminBookingsDataTable({ bookings, compact = false }: Ad
                                 ) : (
                                     // Full row
                                     <>
-                                        <TableCell className="text-center font-medium text-muted-foreground">
+                                        <TableCell className="text-center font-medium text-muted-foreground dark:text-slate-300/85">
                                             {index + 1}
                                         </TableCell>
                                         <TableCell>{booking.id?.slice(0, 8)}</TableCell>

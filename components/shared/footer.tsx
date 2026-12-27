@@ -187,7 +187,7 @@ const Footer = () => {
                             <input
                                 type="email"
                                 placeholder="Enter your email"
-                                className="flex-1 rounded-xl border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-foreground/80 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                                className="flex-1 rounded-xl border border-input bg-background dark:bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-foreground/80 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
                                 required
                             />
                             <button

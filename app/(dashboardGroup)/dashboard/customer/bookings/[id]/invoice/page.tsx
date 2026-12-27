@@ -24,18 +24,18 @@ export default async function InvoicePage({
             <div className="space-y-4">
                 <Link
                     href={`/dashboard/customer/bookings/${id}/payment-details`}
-                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground dark:text-slate-300/85 hover:text-primary dark:hover:text-blue-500"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to Booking
                 </Link>
 
                 <div className="rounded-xl border bg-card p-8 text-center">
-                    <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <FileText className="mx-auto h-12 w-12 text-muted-foreground dark:text-slate-300/85" />
                     <h2 className="mt-4 text-xl font-semibold">
                         Invoice Not Available
                     </h2>
-                    <p className="mt-2 text-muted-foreground">
+                    <p className="mt-2 text-muted-foreground dark:text-slate-300/85">
                         Payment is not completed yet.
                     </p>
                 </div>
@@ -51,7 +51,7 @@ export default async function InvoicePage({
                 <div>
                     <Link
                         href={`/dashboard/customer/bookings/${id}/payment-details`}
-                        className="mb-2 inline-flex items-center gap-2 text-sm text-gray-600 hover:text-primary"
+                        className="mb-2 inline-flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300/85 hover:text-primary dark:hover:text-blue-500"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         Back to Booking
@@ -70,12 +70,12 @@ export default async function InvoicePage({
                         <h2 className="text-2xl font-bold text-primary dark:text-blue-500">
                             FixItNow
                         </h2>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                             Home Service Marketplace
                         </p>
                     </div>
                     <div className="text-right">
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                             Invoice Date
                         </p>
                         <p className="font-medium">
@@ -89,7 +89,7 @@ export default async function InvoicePage({
                 {/* Customer */}
                 <div className="mt-6 grid gap-6 md:grid-cols-2">
                     <div>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                             Customer
                         </p>
                         <p className="font-semibold">
@@ -101,7 +101,7 @@ export default async function InvoicePage({
                     </div>
 
                     <div>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground dark:text-slate-300/85">
                             Technician
                         </p>
                         <p className="font-semibold">
@@ -158,7 +158,7 @@ export default async function InvoicePage({
                             <span>
                                 Amount
                             </span>
-                            <span className="text-xl font-bold text-primary">
+                            <span className="text-xl font-bold text-primary dark:text-blue-500">
                                 ${payment.amount}
                             </span>
                         </div>
@@ -193,7 +193,7 @@ export default async function InvoicePage({
                 </div>
 
                 {/* Footer */}
-                <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
+                <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground dark:text-slate-300/85">
                     Thank you for choosing FixItNow.
                 </div>
             </div>

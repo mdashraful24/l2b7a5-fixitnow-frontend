@@ -46,7 +46,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
                     />
                 ) : (
                     <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-primary/15 via-primary/5 to-transparent">
-                        <div className="flex size-20 items-center justify-center rounded-3xl bg-background/80 text-primary shadow-inner transition-transform duration-300 group-hover:scale-110">
+                        <div className="flex size-20 items-center justify-center rounded-3xl bg-background/80 text-primary dark:text-blue-500 shadow-inner transition-transform duration-300 group-hover:scale-110">
                             <div className="relative">
                                 <House className="size-10" />
                                 <Wrench className="absolute -right-2 -bottom-1 size-6 rounded-full bg-background p-0.5" />
