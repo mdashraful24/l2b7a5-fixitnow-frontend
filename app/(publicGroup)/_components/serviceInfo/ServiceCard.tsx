@@ -29,11 +29,11 @@ export function ServiceCard({ service }: ServiceCardProps) {
     const reviewCount = service.technician?.totalReviews || reviews.length;
 
     return (
-        <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl">
+        <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/80 shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-xl">
             <Link
                 href={detailsHref}
                 aria-label={`View ${service.title}`}
-                className="relative block aspect-[16/10] overflow-hidden bg-muted"
+                className="relative block aspect-16/10 overflow-hidden bg-muted"
             >
                 {service.serviceImage ? (
                     <Image
@@ -64,67 +64,66 @@ export function ServiceCard({ service }: ServiceCardProps) {
                     </span>
                 )}
 
-                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-background/95 px-3 py-1.5 text-sm font-bold text-foreground shadow-lg backdrop-blur-sm">
-                    <DollarSign className="size-3.5 text-emerald-500" />
+                <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-background px-3 py-1.5 text-sm font-bold text-foreground shadow-lg backdrop-blur-sm">
+                    <DollarSign className="size-3.5 text-emerald-500 dark:text-emerald-300" />
                     {service.price}
                     {service.hourlyRate && (
-                        <span className="text-xs font-medium text-muted-foreground">/hr</span>
+                        <span className="text-xs font-medium dark:text-slate-300/85">/hr</span>
                     )}
                 </span>
             </Link>
 
             <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
-                        <span className="size-1.5 shrink-0 rounded-full bg-primary" />
-                        <span className="truncate">{service.category?.name}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-foreground">
-                        <Star className="size-3.5 fill-amber-400 text-amber-400" />
-                        {rating.toFixed(1)}
-                        {reviewCount > 0 && (
-                            <span className="text-xs font-normal text-muted-foreground">({reviewCount})</span>
-                        )}
-                    </span>
-                </div>
-
-                <Link
-                    href={detailsHref}
-                    className="mt-3 line-clamp-2 text-lg font-bold text-foreground transition-colors group-hover:text-primary"
-                >
-                    {service.title}
+                <Link href={detailsHref} >
+                    <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary dark:bg-primary/95 dark:text-primary-foreground">
+                            <span className="size-1.5 shrink-0 rounded-full bg-primary dark:bg-primary-foreground" />
+                            <span className="truncate">{service.category?.name}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-foreground">
+                            <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                            {rating.toFixed(1)}
+                            {reviewCount > 0 && (
+                                <span className="text-xs font-normal dark:text-slate-300/85">({reviewCount})</span>
+                            )}
+                        </span>
+                    </div>
+                    
+                    <p className="mt-5 line-clamp-2 text-xl font-bold text-foreground transition-colors group-hover:text-primary dark:group-hover:text-blue-500">
+                        {service.title}
+                    </p>
+                    <p className="mt-3 line-clamp-2 leading-relaxed text-slate-700 dark:text-slate-300/85">
+                        {service.description}
+                    </p>
                 </Link>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                    {service.description}
-                </p>
 
                 <div className="my-4 h-px bg-border/70" />
 
-                <div className="flex items-center justify-between gap-3 text-sm">
+                <div className="flex items-start justify-between gap-3 text-sm">
                     <div className="flex min-w-0 items-center gap-2">
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/95 dark:text-primary-foreground">
                             <User className="size-4" />
                         </span>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex flex-col gap-0.5">
                             <p className="truncate font-semibold text-foreground">
                                 {service.technician?.user?.name}
                             </p>
-                            <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
-                                <MapPin className="size-3 shrink-0" />
+                            <p className="flex items-center gap-1 truncate text-[0.85rem] dark:text-slate-300/85">
+                                <MapPin className="size-3.5 shrink-0" />
                                 {service.technician?.location}
                             </p>
                         </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-[0.8rem] dark:text-slate-300/85">
                         <Clock className="size-3.5" />
                         {service.duration} min
                     </span>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-2">
+                <div className="mt-6 grid grid-cols-2 gap-2">
                     <Link
                         href={`/technicians/${service.technician?.id}`}
-                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border/70 bg-background px-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary dark:bg-card"
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border/70 bg-background px-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary dark:bg-card dark:hover:border-primary dark:hover:text-primary-foreground dark:hover:bg-primary/40"
                     >
                         Technician
                         <ArrowRight className="size-4" />
