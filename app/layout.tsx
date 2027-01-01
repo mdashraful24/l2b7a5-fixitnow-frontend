@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { TooltipProvider } from "radix-ui/tooltip";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "../components/theme/theme-provider";
-import LenisProvider from "@/components/providers/lenis-provider";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -26,14 +25,12 @@ export default function RootLayout({
       className={cn("h-full antialiased", "font-sans", inter.variable)}
     >
       <body className="min-h-full flex flex-col">
-        <LenisProvider>
-          <ThemeProvider>
-            <TooltipProvider>
-              <Toaster richColors position="top-right" />
-              {children}
-            </TooltipProvider>
-          </ThemeProvider>
-        </LenisProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <Toaster richColors position="top-right" />
+            {children}
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -73,7 +73,7 @@ export async function ServiceList({
     }
 
     return (
-        <div className="space-y-6">
+        <div>
             {showHeading && (
                 <div className="lg:hidden flex flex-wrap items-center justify-between gap-3">
                     <p className="text-sm text-muted-foreground dark:text-slate-300/85">
