@@ -4,7 +4,6 @@ import {
     Check,
     Clock3,
     HeartHandshake,
-    Home,
     ShieldCheck,
     Sparkles,
     Users,
@@ -71,7 +70,7 @@ export default function AboutUsPage() {
             {/* Hero */}
             <section
                 id="top"
-                className="container mx-auto grid gap-14 px-4 py-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center"
+                className="container mx-auto grid gap-14 px-4 py-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center"
             >
                 <div>
                     <p className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-brand">
@@ -83,13 +82,13 @@ export default function AboutUsPage() {
                         Your home deserves the right help.
                     </h1>
 
-                    <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-foreground/80">
+                    <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-foreground/80">
                         FixItNow is a home services marketplace that makes it easier
                         to find skilled technicians, book reliable services, and
                         manage the entire service experience from one place.
                     </p>
 
-                    <div className="mt-9 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-5 grid gap-3 sm:grid-cols-2">
                         {servicePoints.map((point) => (
                             <span
                                 key={point}
@@ -129,35 +128,26 @@ export default function AboutUsPage() {
 
                 {/* Hero visual with image */}
                 <div className={`relative min-h-72 lg:min-h-100 ${SHOW_IMAGE ? 'overflow-hidden border-2 border-blue-600 rounded-3xl bg-linear-to-br from-blue-600 to-purple-600 p-8 text-white lg:p-10' : ''}`}>
-                    {/* Background Image */}
-                    {SHOW_IMAGE && (
+                    {SHOW_IMAGE ? (
                         <div className="absolute inset-0">
-                            {/* Decorative elements */}
-                            < div className="absolute -right-10 -top-10 size-64 rounded-full border border-white/10" />
+                            <Image
+                                src="https://res.cloudinary.com/dycylbjm1/image/upload/v1786527011/fixitnow-brand-3_lk01d8.png"
+                                alt="FixItNow icon"
+                                fill
+                                unoptimized
+                                priority
+                                className="object-cover"
+                            />
+                        </div>
+                    ) : (
+                        <div className="absolute inset-0">
+                            <div className="absolute -right-10 -top-10 size-64 rounded-full border border-white/10" />
                             <div className="absolute -bottom-20 -right-10 size-80 rounded-full bg-white/10" />
                             <div className="absolute -left-20 -top-20 size-96 rounded-full bg-blue-400/20 blur-3xl" />
-
-                            <Image
-                                src="/images/hero-bg.jpg"
-                                alt="FixItNow Background Image"
-                                fill
-                                className="object-cover"
-                                priority
-                            />
                             <div className="absolute inset-0 bg-linear-to-br from-blue-600/80 to-purple-600/80" />
 
                             <div className="absolute left-8 top-10 z-10 flex size-20 items-center justify-center rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm sm:left-10">
                                 <Wrench className="size-9 text-white" />
-                            </div>
-
-                            <div className="absolute bottom-10 left-8 z-10 max-w-sm sm:left-10">
-                                <p className="text-sm font-medium text-white/60">
-                                    The FixItNow promise
-                                </p>
-
-                                <p className="mt-3 text-3xl font-medium leading-tight tracking-tight">
-                                    Reliable home services, without the hassle.
-                                </p>
                             </div>
 
                             <div className="absolute right-8 top-10 z-10 flex size-28 rotate-6 items-center justify-center rounded-full border border-white/30 bg-white/10 text-center text-xs font-semibold uppercase tracking-widest backdrop-blur-sm">
@@ -169,22 +159,6 @@ export default function AboutUsPage() {
                             </div>
                         </div>
                     )}
-
-                    {SHOW_IMAGE && (
-                        <>
-                            {/* Feature Image */}
-                            <div className="absolute inset-0">
-                                <Image
-                                    src="https://res.cloudinary.com/dycylbjm1/image/upload/v1786527011/fixitnow-brand-3_lk01d8.png"
-                                    alt="FixItNow icon"
-                                    fill
-                                    unoptimized
-                                    priority
-                                    className="object-cover"
-                                />
-                            </div>
-                        </>
-                    )}
                 </div>
             </section>
 
@@ -193,7 +167,7 @@ export default function AboutUsPage() {
                 id="story"
                 className="border-y border-border bg-secondary/45"
             >
-                <div className="container mx-auto gap-10 px-4 py-12">
+                <div className="container mx-auto gap-10 px-4 py-16">
                     {/* <div>
                         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
                             Why FixItNow
@@ -237,7 +211,7 @@ export default function AboutUsPage() {
             </section>
 
             {/* How it works */}
-            <section className="container mx-auto gap-10 px-4 py-12">
+            <section className="container mx-auto gap-10 px-4 py-16">
                 <div>
                     <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
                         What FixItNow offers
@@ -283,7 +257,7 @@ export default function AboutUsPage() {
                 id="values"
                 className="border-y border-border bg-secondary/45"
             >
-                <div className="container mx-auto px-4 py-12">
+                <div className="container mx-auto px-4 py-16">
                     <div>
                         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
                             What guides us
@@ -324,7 +298,7 @@ export default function AboutUsPage() {
             </section>
 
             {/* For customers and technicians */}
-            <section className="container mx-auto gap-10 px-4 py-12">
+            <section className="container mx-auto gap-10 px-4 py-16">
                 <div className="grid gap-8 lg:grid-cols-2">
                     <div className="rounded-[2rem] border border-border bg-background dark:bg-card p-8 sm:p-10">
                         <div className="flex size-12 items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:text-blue-500">
@@ -387,10 +361,10 @@ export default function AboutUsPage() {
             {/* Mission */}
             <section
                 id="mission"
-                className="px-4"
+                className="container mx-auto px-4"
             >
                 <div
-                    className="container mx-auto mb-6 overflow-hidden rounded-[2rem] bg-linear-to-br from-brand to-blue-600 p-8 text-brand-foreground"
+                    className="mb-6 overflow-hidden rounded-[2rem] bg-linear-to-br from-brand to-blue-600 px-10 py-16 text-brand-foreground"
                 >
                     <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
                         <div>
@@ -402,7 +376,7 @@ export default function AboutUsPage() {
                                 Make home services simple, reliable, and accessible.
                             </h2>
 
-                            <p className="mt-3 max-w-2xl leading-7">
+                            <p className="mt-3 text-lg leading-7">
                                 FixItNow is building a better way for customers and
                                 technicians to connect, work together, and get
                                 things done.
@@ -422,6 +396,6 @@ export default function AboutUsPage() {
                     </div>
                 </div>
             </section>
-        </main>
+        </main >
     )
 }
