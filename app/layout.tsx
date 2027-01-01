@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Libre_Baskerville } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "radix-ui/tooltip";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "../components/theme/theme-provider";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const libreBaskerville = Libre_Baskerville({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: "FixItNow | Home Services Marketplace",
@@ -22,7 +27,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("h-full antialiased", "font-sans", inter.variable)}
+      className={cn("h-full antialiased", "font-sans", libreBaskerville.variable)}
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
